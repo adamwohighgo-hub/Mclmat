@@ -170,10 +170,8 @@
     <!-- طبقة الجومب سكير (Jumpscare Overlay) -->
     <div id="jumpscareOverlay" class="hidden fixed inset-0 z-[100] bg-black flex-col items-center justify-center p-4 select-none">
         <div class="jumpscare-animate flex flex-col items-center justify-center max-w-lg w-full">
-            <!-- وجه مفاجئ عالي التباين مرسوم بـ SVG -->
             <svg viewBox="0 0 200 200" class="w-72 h-72 sm:w-96 sm:h-96 drop-shadow-[0_0_45px_rgba(239,68,68,0.95)]">
                 <circle cx="100" cy="100" r="92" fill="#09090b" stroke="#ef4444" stroke-width="6"/>
-                <!-- عيون متوهجة مرعبة -->
                 <ellipse cx="65" cy="78" rx="22" ry="28" fill="#ffffff"/>
                 <circle cx="65" cy="78" r="7" fill="#dc2626"/>
                 <circle cx="65" cy="78" r="2.5" fill="#000000"/>
@@ -182,13 +180,10 @@
                 <circle cx="135" cy="78" r="7" fill="#dc2626"/>
                 <circle cx="135" cy="78" r="2.5" fill="#000000"/>
 
-                <!-- حواجب غاضبة -->
                 <path d="M35 55 L88 70" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
                 <path d="M165 55 L112 70" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
 
-                <!-- فم صارخ -->
                 <path d="M55 125 Q100 105 145 125 Q155 175 100 180 Q45 175 55 125 Z" fill="#7f1d1d" stroke="#ef4444" stroke-width="4"/>
-                <!-- أسنان حادة -->
                 <polygon points="68,122 76,138 84,120" fill="#ffffff"/>
                 <polygon points="92,118 100,136 108,118" fill="#ffffff"/>
                 <polygon points="116,120 124,138 132,122" fill="#ffffff"/>
@@ -202,26 +197,24 @@
         </button>
     </div>
 
-    <!-- طبقة رسالة البث العملاقة من الأدمن (Broadcast Alert Overlay) -->
+    <!-- طبقة رسالة البث العملاقة من الأدمن -->
     <div id="broadcastOverlay" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-panel border-2 border-amber-400/70 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-[0_0_50px_rgba(251,191,36,0.3)] transform scale-100 transition-all">
+        <div class="glass-panel border-2 border-amber-400/70 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-[0_0_50px_rgba(251,191,36,0.3)]">
             <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mx-auto mb-4 text-3xl">
                 👑
             </div>
             <span class="text-xs font-bold uppercase tracking-widest text-amber-400">رسالة عاجلة من مدير الغرفة</span>
-            <h3 id="broadcastMessageText" class="text-xl sm:text-3xl font-extrabold text-white my-4 leading-relaxed break-words">
-                رسالة الأدمن هنا
-            </h3>
+            <h3 id="broadcastMessageText" class="text-xl sm:text-3xl font-extrabold text-white my-4 leading-relaxed break-words"></h3>
             <button onclick="closeBroadcastAlert()" class="mt-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
                 فهمت! 👍
             </button>
         </div>
     </div>
 
-    <!-- نظام الإشعارات العائمة (Toast Notifications) -->
+    <!-- نظام الإشعارات العائمة -->
     <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-full max-w-md px-4 pointer-events-none"></div>
 
-    <!-- الشريط العلوي (Header) -->
+    <!-- الشريط العلوي -->
     <header class="w-full py-4 px-6 border-b border-white/10 glass-panel sticky top-0 z-30">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -234,7 +227,6 @@
                 </div>
             </div>
 
-            <!-- مؤشر حالة الاتصال في الغرفة -->
             <div id="headerRoomInfo" class="hidden items-center gap-3">
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-white/10 text-xs">
                     <span id="connectionDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
@@ -255,10 +247,9 @@
     <!-- المحتوى الرئيسي -->
     <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
 
-        <!-- 1. شاشة البداية (Lobby / Setup Screen) -->
+        <!-- 1. شاشة البداية (Lobby) -->
         <section id="lobbyScreen" class="w-full max-w-xl glass-panel rounded-3xl p-6 sm:p-8 transition-all duration-300">
             
-            <!-- تنبيه في حال فتح رابط دعوة مباشر -->
             <div id="inviteBanner" class="hidden mb-6 p-4 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="p-2 rounded-xl bg-indigo-500/30 text-indigo-300">
@@ -277,17 +268,15 @@
                 <p class="text-sm text-slate-400">أنشئ غرفة خاصة في ثوانٍ وشارك الرابط مع أصدقائك</p>
             </div>
 
-            <!-- إدخال الاسم المستعار -->
             <div class="mb-5">
                 <label for="userNameInput" class="block text-sm font-semibold text-slate-300 mb-2">الاسم المستعار</label>
                 <div class="relative">
                     <i data-lucide="user" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="userNameInput" placeholder="اكتب اسمك هنا (مثال: أحمد)" maxlength="25"
-                        class="w-full bg-slate-900/70 border border-white/10 rounded-xl py-3 pr-11 pl-4 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition">
+                        class="w-full bg-slate-900/70 border border-white/10 rounded-xl py-3 pr-11 pl-4 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
                 </div>
             </div>
 
-            <!-- اختيار نوع المكالمة -->
             <div class="mb-6">
                 <label class="block text-sm font-semibold text-slate-300 mb-2">وضع الدخول للمكالمة</label>
                 <div class="grid grid-cols-2 gap-3">
@@ -307,7 +296,6 @@
                 </div>
             </div>
 
-            <!-- أزرار الإجراءات (إنشاء غرفة أو الانضمام) -->
             <div id="createActionSection" class="space-y-4">
                 <button onclick="startCreateRoom()" id="createRoomBtn"
                     class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
@@ -332,23 +320,20 @@
                 </div>
             </div>
 
-            <!-- زر الانضمام المباشر في حال فتح رابط دعوة -->
             <div id="directInviteActionSection" class="hidden">
                 <button onclick="joinInvitedRoom()"
-                    class="w-full py-4 px-6 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
+                    class="w-full py-4 px-6 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition">
                     <i data-lucide="phone-call" class="w-5 h-5"></i>
                     <span>دخول الغرفة المدعو إليها الآن</span>
                 </button>
             </div>
         </section>
 
-        <!-- 2. شاشة الغرفة النشطة (Active Call Room) -->
+        <!-- 2. شاشة الغرفة النشطة -->
         <section id="roomScreen" class="hidden w-full max-w-7xl flex-col lg:flex-row gap-4 h-[calc(100vh-115px)] min-h-[560px]">
             
-            <!-- منطقة الفيديو والصوت الرئيسية -->
             <div class="flex-grow flex flex-col glass-panel rounded-3xl p-3 sm:p-4 relative overflow-hidden">
                 
-                <!-- شريط معلومات الغرفة العلوي داخل البطاقة -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10 z-10">
                     <div class="flex items-center gap-2">
                         <span class="text-xs text-slate-400">رمز الغرفة:</span>
@@ -359,13 +344,11 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <!-- عدد المتصلين -->
                         <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/90 border border-white/10 text-slate-300 text-xs font-bold">
                             <i data-lucide="users" class="w-3.5 h-3.5 text-sky-400"></i>
                             <span id="participantsCountBadge">1</span>
                         </div>
 
-                        <!-- مؤقت مدة المكالمة -->
                         <div id="callTimerBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                             <span id="callTimer">00:00</span>
@@ -373,14 +356,11 @@
                     </div>
                 </div>
 
-                <!-- شبكة عرض المشاركين الديناميكية (تدعم شخصين أو مجموعة عبر شبكة Mesh) -->
                 <div id="participantsGrid" class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 relative overflow-y-auto pr-1">
                     
-                    <!-- بطاقة المستخدم المحلي (Local User) -->
                     <div id="localContainer" class="relative rounded-2xl bg-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center min-h-[210px]">
                         <video id="localVideo" autoplay muted playsinline class="w-full h-full object-cover mirror-video hidden"></video>
 
-                        <!-- واجهة الصوت / إغلاق الكاميرا للمستخدم المحلي -->
                         <div id="localAvatarOverlay" class="flex flex-col items-center justify-center text-center p-6">
                             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-sky-500 to-teal-500 flex items-center justify-center text-3xl font-extrabold text-white shadow-xl mb-3 border-4 border-white/10" id="localInitial">
                                 أ
@@ -388,7 +368,6 @@
                             <h4 id="localNameCenter" class="text-base sm:text-lg font-bold text-white mb-2 flex items-center gap-1.5">
                                 <span>أنت</span>
                             </h4>
-                            <!-- موجات صوتية متحركة -->
                             <div id="localWave" class="flex items-center justify-center gap-1.5 h-7">
                                 <div class="wave-bar"></div>
                                 <div class="wave-bar"></div>
@@ -398,7 +377,6 @@
                             </div>
                         </div>
 
-                        <!-- شارة اسم المستخدم المحلي -->
                         <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-2 text-xs font-semibold">
                             <span id="localCrownIcon" class="hidden" title="مدير الغرفة">👑</span>
                             <span id="localNameLabel">أنت</span>
@@ -406,7 +384,6 @@
                         </div>
                     </div>
 
-                    <!-- بطاقة انتظار انضمام الأصدقاء (تختفي تلقائياً عند دخول أول صديق) -->
                     <div id="waitingOverlay" class="relative rounded-2xl bg-slate-900/60 border border-dashed border-white/15 overflow-hidden flex flex-col items-center justify-center text-center p-6 min-h-[210px]">
                         <div class="w-16 h-16 rounded-full bg-sky-500/10 border border-sky-500/30 flex items-center justify-center animate-pulse mb-3">
                             <i data-lucide="user-plus" class="w-8 h-8 text-sky-400"></i>
@@ -421,54 +398,44 @@
 
                 </div>
 
-                <!-- شريط أزرار التحكم السفلي -->
                 <div class="pt-4 mt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 z-10">
-                    
-                    <!-- كتم / تشغيل الميكروفون -->
                     <button id="toggleMicBtn" onclick="toggleMic()" title="كتم / تشغيل الصوت"
                         class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl glass-button flex items-center justify-center text-white hover:border-sky-500/50">
                         <i id="micIcon" data-lucide="mic" class="w-5 h-5"></i>
                     </button>
 
-                    <!-- إيقاف / تشغيل الكاميرا -->
                     <button id="toggleCamBtn" onclick="toggleCamera()" title="تشغيل / إيقاف الكاميرا"
                         class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl glass-button flex items-center justify-center text-white hover:border-sky-500/50">
                         <i id="camIcon" data-lucide="video" class="w-5 h-5"></i>
                     </button>
 
-                    <!-- مشاركة الشاشة -->
                     <button id="shareScreenBtn" onclick="toggleScreenShare()" title="مشاركة الشاشة"
                         class="hidden sm:flex w-11 h-11 sm:w-13 sm:h-13 rounded-2xl glass-button items-center justify-center text-white hover:border-indigo-500/50">
                         <i id="screenIcon" data-lucide="monitor-up" class="w-5 h-5"></i>
                     </button>
 
-                    <!-- زر لوحة تحكم الأدمن والمقالب (يظهر للأدمن فقط 👑) -->
                     <button id="adminPanelToggleBtn" onclick="switchSideTab('admin')" title="لوحة الأدمن والمقالب"
                         class="hidden px-3.5 h-11 sm:h-13 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm items-center justify-center gap-1.5 transition">
                         <span>👑</span>
                         <span>الأدمن والمقالب</span>
                     </button>
 
-                    <!-- فتح / إغلاق الدردشة الجانبية -->
                     <button id="toggleChatBtn" onclick="toggleSidePanel('chat')" title="الدردشة النصية والأعضاء"
                         class="relative w-11 h-11 sm:w-13 sm:h-13 rounded-2xl glass-button flex items-center justify-center text-white hover:border-emerald-500/50">
                         <i data-lucide="message-square" class="w-5 h-5"></i>
                         <span id="unreadBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
                     </button>
 
-                    <!-- إنهاء المكالمة -->
                     <button onclick="leaveRoom()" title="إنهاء المكالمة والمغادرة"
-                        class="px-4 sm:px-5 h-11 sm:h-13 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 transition transform active:scale-95">
+                        class="px-4 sm:px-5 h-11 sm:h-13 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 transition">
                         <i data-lucide="phone-off" class="w-5 h-5"></i>
                         <span class="text-sm hidden sm:inline">إنهاء</span>
                     </button>
                 </div>
             </div>
 
-            <!-- اللوحة الجانبية المتعددة (الدردشة الفورية + قائمة الأعضاء + لوحة مقالب الأدمن) -->
             <aside id="sidePanel" class="flex flex-col w-full lg:w-80 xl:w-96 glass-panel rounded-3xl overflow-hidden border border-white/10 shrink-0 h-80 lg:h-auto">
                 
-                <!-- شريط التبويبات العلوي للوحة الجانبية -->
                 <div class="p-2 border-b border-white/10 bg-slate-900/60 flex items-center justify-between gap-1">
                     <div class="flex items-center gap-1 flex-grow">
                         <button id="tabChatBtn" onclick="switchSideTab('chat')" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center gap-1.5 transition">
@@ -489,16 +456,13 @@
                     </button>
                 </div>
 
-                <!-- 1. تبويب الدردشة النصية الفورية (P2P Chat) -->
                 <div id="viewChat" class="flex-grow flex flex-col overflow-hidden">
-                    <!-- منطقة الرسائل -->
                     <div id="chatMessages" class="flex-grow p-3.5 overflow-y-auto space-y-2.5 flex flex-col">
                         <div class="text-center my-auto text-xs text-slate-500 px-4 leading-relaxed">
                             الدردشة فورية ومشفرة بين المتصفحات (P2P) ولا يتم حفظها في أي قاعدة بيانات.
                         </div>
                     </div>
 
-                    <!-- شريط الإيموجي السريع -->
                     <div class="px-3 py-1.5 border-t border-white/5 bg-slate-900/30 flex items-center justify-between text-base select-none">
                         <button type="button" onclick="sendQuickEmoji('😂')" class="hover:scale-125 transition p-1">😂</button>
                         <button type="button" onclick="sendQuickEmoji('🔥')" class="hover:scale-125 transition p-1">🔥</button>
@@ -509,7 +473,6 @@
                         <button type="button" onclick="sendQuickEmoji('👑')" class="hover:scale-125 transition p-1">👑</button>
                     </div>
 
-                    <!-- نموذج إرسال رسالة -->
                     <form onsubmit="sendChatMessage(event)" class="p-2.5 border-t border-white/10 bg-slate-900/40 flex gap-2">
                         <input type="text" id="chatInput" placeholder="اكتب رسالة للغرفة..." autocomplete="off"
                             class="flex-grow bg-slate-950/70 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
@@ -519,17 +482,11 @@
                     </form>
                 </div>
 
-                <!-- 2. تبويب قائمة الأعضاء المتصلين -->
                 <div id="viewMembers" class="hidden flex-grow p-3.5 overflow-y-auto space-y-2.5">
-                    <div id="membersListContainer" class="space-y-2">
-                        <!-- يتم تعبئتها ديناميكياً عبر JS -->
-                    </div>
+                    <div id="membersListContainer" class="space-y-2"></div>
                 </div>
 
-                <!-- 3. تبويب لوحة تحكم الأدمن والمقالب (Admin & Pranks Panel) -->
                 <div id="viewAdmin" class="hidden flex-grow p-3.5 overflow-y-auto space-y-4">
-                    
-                    <!-- اختيار الهدف (الجميع أو عضو محدد) -->
                     <div class="p-3 rounded-2xl bg-slate-900/80 border border-amber-500/20">
                         <label class="block text-xs font-bold text-amber-300 mb-1.5">🎯 اختر الشخص المستهدف:</label>
                         <select id="adminTargetSelect" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
@@ -537,34 +494,29 @@
                         </select>
                     </div>
 
-                    <!-- قسم المقالب التفاعلية -->
                     <div>
                         <h4 class="text-xs font-bold text-slate-300 mb-2 flex items-center gap-1.5">
                             <span>🎭</span> مقالب وهزار الأدمن
                         </h4>
                         <div class="grid grid-cols-2 gap-2">
-                            <!-- جومب سكير -->
                             <button onclick="triggerAdminCommand('jumpscare')" class="p-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 flex flex-col items-center justify-center gap-1.5 text-center transition active:scale-95">
                                 <span class="text-2xl">👻</span>
                                 <span class="text-xs font-bold">جومب سكير!</span>
                                 <span class="text-[10px] text-rose-300/70">فزعة + صرخة</span>
                             </button>
 
-                            <!-- زلزال الشاشة -->
                             <button onclick="triggerAdminCommand('shake')" class="p-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 flex flex-col items-center justify-center gap-1.5 text-center transition active:scale-95">
                                 <span class="text-2xl">📳</span>
                                 <span class="text-xs font-bold">هز الشاشة</span>
                                 <span class="text-[10px] text-amber-300/70">زلزال قوي 4 ثواني</span>
                             </button>
 
-                            <!-- قلب الشاشة -->
                             <button onclick="triggerAdminCommand('flip')" class="p-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-200 flex flex-col items-center justify-center gap-1.5 text-center transition active:scale-95">
                                 <span class="text-2xl">🙃</span>
                                 <span class="text-xs font-bold">اقلب الشاشة</span>
                                 <span class="text-[10px] text-indigo-300/70">رأساً على عقب 5ث</span>
                             </button>
 
-                            <!-- تشويش تلفزيوني -->
                             <button onclick="triggerAdminCommand('glitch')" class="p-3 rounded-2xl bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-500/40 text-fuchsia-200 flex flex-col items-center justify-center gap-1.5 text-center transition active:scale-95">
                                 <span class="text-2xl">📺</span>
                                 <span class="text-xs font-bold">تشويش الشاشة</span>
@@ -573,7 +525,6 @@
                         </div>
                     </div>
 
-                    <!-- قسم التحكم بالصوت والطرد -->
                     <div>
                         <h4 class="text-xs font-bold text-slate-300 mb-2 flex items-center gap-1.5">
                             <span>🛡️</span> صلاحيات إدارة الغرفة
@@ -590,7 +541,6 @@
                         </div>
                     </div>
 
-                    <!-- إرسال رسالة عملاقة في منتصف شاشة الجميع -->
                     <div class="p-3 rounded-2xl bg-slate-900/80 border border-white/10">
                         <label class="block text-xs font-bold text-sky-300 mb-1.5">📢 رسالة عملاقة في نص الشاشة:</label>
                         <div class="flex gap-1.5">
@@ -601,41 +551,29 @@
                             </button>
                         </div>
                     </div>
-
                 </div>
-
             </aside>
-
         </section>
-
     </main>
 
-    <!-- التذييل -->
     <footer class="py-3 px-6 text-center text-xs text-slate-500 border-t border-white/5">
         يعتمد الاتصال على تقنية WebRTC المباشرة بين المتصفحات • خصوصية تامة وبدون قواعد بيانات
     </footer>
 
-    <!-- منطق التطبيق الكامل -->
     <script>
-        // تهيئة أيقونات Lucide عند تحميل الصفحة
         lucide.createIcons();
 
-        // متغيرات الحالة العامة للتطبيق
         let peer = null;
         let localStream = null;
         let screenStream = null;
-        
         let myPeerId = '';
         let myName = '';
-        let selectedMode = 'video'; // 'video' أو 'audio'
+        let selectedMode = 'video';
         let currentRoomId = '';
         let invitedRoomId = null;
-        let isHost = false; // منشئ الغرفة هو الأدمن
+        let isHost = false;
 
-        // هيكل تخزين جميع المتصلين في الغرفة (Mesh Network)
-        // peersMap[peerId] = { peerId, name, isAdmin, call, conn, camEnabled, micEnabled, stream }
         const peersMap = {};
-
         let isMicEnabled = true;
         let isCamEnabled = true;
         let isScreenSharing = false;
@@ -644,36 +582,22 @@
         let callSeconds = 0;
         let activeSideTab = 'chat';
 
-        // خوادم STUN المجانية من Google لضمان تخطي جدران الحماية NAT
         const peerConfig = {
             config: {
                 iceServers: [
                     { urls: 'stun:stun.l.google.com:19302' },
-                    { urls: 'stun:stun1.l.google.com:19302' },
-                    { urls: 'stun:stun2.l.google.com:19302' },
-                    { urls: 'stun:stun3.l.google.com:19302' },
-                    { urls: 'stun:stun4.l.google.com:19302' }
+                    { urls: 'stun:stun1.l.google.com:19302' }
                 ]
-            },
-            debug: 1
+            }
         };
 
-        // ==========================================
-        // مولّد المؤثرات الصوتية عبر Web Audio API (بدون ملفات خارجية)
-        // ==========================================
         let audioCtx = null;
-
         function getAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             return audioCtx;
         }
 
-        // صوت تنبيه لطيف عند وصول رسالة دردشة
         function playChatPopSound() {
             try {
                 const ctx = getAudioContext();
@@ -691,34 +615,24 @@
             } catch (e) {}
         }
 
-        // صوت صرخة/فزع الجومب سكير المولّد برمجياً
         function playJumpscareSound() {
             try {
                 const ctx = getAudioContext();
                 const now = ctx.currentTime;
-
-                // مذبذبان متنافران لإنتاج صوت صرخة حادة ومفاجئة
                 const osc1 = ctx.createOscillator();
                 const osc2 = ctx.createOscillator();
                 const gain = ctx.createGain();
-
                 osc1.type = 'sawtooth';
                 osc2.type = 'square';
-
                 osc1.frequency.setValueAtTime(950, now);
                 osc1.frequency.exponentialRampToValueAtTime(220, now + 1.4);
-
                 osc2.frequency.setValueAtTime(1020, now);
-                osc2.frequency.linearRampToValueAtTime(1450, now + 0.3);
                 osc2.frequency.exponentialRampToValueAtTime(180, now + 1.4);
-
                 gain.gain.setValueAtTime(0.35, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 1.5);
-
                 osc1.connect(gain);
                 osc2.connect(gain);
                 gain.connect(ctx.destination);
-
                 osc1.start(now);
                 osc2.start(now);
                 osc1.stop(now + 1.55);
@@ -726,38 +640,27 @@
             } catch (e) {}
         }
 
-        // صوت زلزال عميق (Earthquake Rumble)
         function playEarthquakeSound() {
             try {
                 const ctx = getAudioContext();
                 const now = ctx.currentTime;
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(55, now);
                 osc.frequency.linearRampToValueAtTime(38, now + 2.5);
-
                 gain.gain.setValueAtTime(0.35, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 3.0);
-
                 osc.connect(gain);
                 gain.connect(ctx.destination);
-
                 osc.start(now);
                 osc.stop(now + 3.1);
             } catch (e) {}
         }
 
-        // ==========================================
-        // تهيئة الصفحة وفحص رابط الدعوة
-        // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
-            const hashRoom = window.location.hash.replace('#', '').trim();
-            const paramRoom = urlParams.get('room');
-
-            const detectedRoom = paramRoom || hashRoom;
+            const detectedRoom = urlParams.get('room') || window.location.hash.replace('#', '').trim();
             if (detectedRoom && detectedRoom.length >= 4) {
                 invitedRoomId = detectedRoom;
                 document.getElementById('inviteBanner').classList.remove('hidden');
@@ -767,9 +670,7 @@
             }
 
             const savedName = localStorage.getItem('tawasul_username');
-            if (savedName) {
-                document.getElementById('userNameInput').value = savedName;
-            }
+            if (savedName) document.getElementById('userNameInput').value = savedName;
         });
 
         function clearInvite() {
@@ -780,38 +681,19 @@
             document.getElementById('directInviteActionSection').classList.add('hidden');
         }
 
-        // نظام الإشعارات العائمة
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
-            
             const styles = {
                 success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
                 error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
                 warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
                 info: 'bg-slate-900/95 border-sky-500/50 text-sky-200'
             };
-
-            const icons = {
-                success: 'check-circle-2',
-                error: 'alert-circle',
-                warning: 'alert-triangle',
-                info: 'info'
-            };
-
             toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-2xl transition-all duration-300 transform translate-y-[-10px] opacity-0 ${styles[type] || styles.info}`;
-            toast.innerHTML = `
-                <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0"></i>
-                <span class="text-sm font-medium leading-snug">${message}</span>
-            `;
-
+            toast.innerHTML = `<span class="text-sm font-medium leading-snug">${message}</span>`;
             container.appendChild(toast);
-            lucide.createIcons();
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-[-10px]', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => toast.classList.remove('translate-y-[-10px]', 'opacity-0'));
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-[-10px]');
                 setTimeout(() => toast.remove(), 300);
@@ -822,7 +704,6 @@
             selectedMode = mode;
             const videoBtn = document.getElementById('modeVideoBtn');
             const audioBtn = document.getElementById('modeAudioBtn');
-
             if (mode === 'video') {
                 videoBtn.className = 'mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-sky-500 bg-sky-500/15 text-white transition';
                 audioBtn.className = 'mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border border-white/10 bg-slate-900/50 text-slate-300 hover:bg-slate-800/60 transition';
@@ -835,16 +716,14 @@
         function generateRoomId() {
             const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
             let result = 'room-';
-            for (let i = 0; i < 6; i++) {
-                result += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
+            for (let i = 0; i < 6; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
             return result;
         }
 
         function validateAndGetUserName() {
             const input = document.getElementById('userNameInput').value.trim();
             if (!input) {
-                showToast('يرجى كتابة اسمك المستعار أولاً قبل المتابعة.', 'warning');
+                showToast('يرجى كتابة اسمك المستعار أولاً.', 'warning');
                 document.getElementById('userNameInput').focus();
                 return null;
             }
@@ -863,58 +742,32 @@
                 isMicEnabled = localStream.getAudioTracks().length > 0;
                 return true;
             } catch (err) {
-                if (wantsVideo) {
-                    try {
-                        showToast('تعذر تشغيل الكاميرا، سيتم الدخول كمكالمة صوتية فقط...', 'warning');
-                        localStream = await navigator.mediaDevices.getUserMedia({
-                            video: false,
-                            audio: { echoCancellation: true, noiseSuppression: true }
-                        });
-                        selectedMode = 'audio';
-                        isCamEnabled = false;
-                        isMicEnabled = true;
-                        return true;
-                    } catch (audioErr) {
-                        showToast('يرجى السماح للمتصفح بالوصول إلى الميكروفون لإجراء المكالمة.', 'error');
-                        return false;
-                    }
-                } else {
-                    showToast('تعذر الوصول إلى الميكروفون. تأكد من توصيله ومنح الصلاحية.', 'error');
+                try {
+                    localStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+                    selectedMode = 'audio';
+                    isCamEnabled = false;
+                    isMicEnabled = true;
+                    return true;
+                } catch (audioErr) {
+                    showToast('يرجى السماح بالوصول للميكروفون.', 'error');
                     return false;
                 }
             }
         }
 
-        // ==========================================
-        // بدء إنشاء الغرفة (الأدمن) أو الانضمام
-        // ==========================================
         async function startCreateRoom() {
             const name = validateAndGetUserName();
             if (!name) return;
             myName = name;
-
-            // تفعيل سياق الصوت عند أول تفاعل للمستخدم
             getAudioContext();
 
-            const btn = document.getElementById('createRoomBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>جاري تجهيز الغرفة...</span>`;
-            lucide.createIcons();
-
             const mediaReady = await setupLocalMedia();
-            if (!mediaReady) {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5"></i><span>إنشاء غرفة جديدة وبدء المكالمة</span>`;
-                lucide.createIcons();
-                return;
-            }
+            if (!mediaReady) return;
 
             isHost = true;
             currentRoomId = generateRoomId();
-
             const newUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomId}`;
             window.history.pushState({ path: newUrl }, '', newUrl);
-
             initializePeer(currentRoomId);
         }
 
@@ -926,23 +779,15 @@
 
             let rawInput = document.getElementById('joinRoomCodeInput').value.trim();
             if (!rawInput) {
-                showToast('يرجى لصق رمز الغرفة أو رابط الدعوة للانضمام.', 'warning');
+                showToast('أدخل رمز الغرفة أو رابط الدعوة.', 'warning');
                 return;
             }
-
             if (rawInput.includes('room=')) {
-                try {
-                    const urlObj = new URL(rawInput);
-                    rawInput = urlObj.searchParams.get('room') || rawInput;
-                } catch (e) {
-                    rawInput = rawInput.split('room=')[1].split('&')[0];
-                }
-            } else if (rawInput.includes('#')) {
-                rawInput = rawInput.split('#')[1];
+                try { rawInput = new URL(rawInput).searchParams.get('room') || rawInput; } catch(e) {}
             }
-
             currentRoomId = rawInput;
-            await proceedToJoinRoom(currentRoomId);
+            const mediaReady = await setupLocalMedia();
+            if (mediaReady) initializePeer(null, currentRoomId);
         }
 
         async function joinInvitedRoom() {
@@ -950,97 +795,51 @@
             if (!name) return;
             myName = name;
             getAudioContext();
-
             if (!invitedRoomId) return;
             currentRoomId = invitedRoomId;
-            await proceedToJoinRoom(currentRoomId);
-        }
-
-        async function proceedToJoinRoom(targetRoomId) {
             const mediaReady = await setupLocalMedia();
-            if (!mediaReady) return;
-
-            isHost = false;
-            initializePeer(null, targetRoomId);
+            if (mediaReady) initializePeer(null, currentRoomId);
         }
 
-        // ==========================================
-        // إدارة اتصالات PeerJS وشبكة Mesh الجماعية
-        // ==========================================
         function initializePeer(customId = null, targetRoomToCall = null) {
             updateConnectionStatus('جاري الاتصال بالشبكة...', 'amber');
-
             peer = customId ? new Peer(customId, peerConfig) : new Peer(peerConfig);
 
             peer.on('open', (id) => {
                 myPeerId = id;
                 enterRoomUI();
-
                 if (isHost) {
                     updateConnectionStatus('في انتظار انضمام الأصدقاء', 'amber');
-                    showToast('تم إنشاء الغرفة بصلاحيات الأدمن 👑! انسخ الرابط وشاركه.', 'success');
-                    appendSystemMessage(`قمت بإنشاء الغرفة بصفتك مدير الغرفة 👑`);
+                    showToast('تم إنشاء الغرفة كأدمن 👑', 'success');
                 } else if (targetRoomToCall) {
-                    updateConnectionStatus('جاري الاتصال بالغرفة...', 'amber');
                     connectToPeer(targetRoomToCall, true);
                 }
             });
 
-            // استقبال مكالمة صوت/فيديو واردة من أي عضو
             peer.on('call', (incomingCall) => {
-                const callerId = incomingCall.peer;
                 incomingCall.answer(localStream);
-                registerPeerEntry(callerId);
-                peersMap[callerId].call = incomingCall;
-                setupCallEventHandlers(callerId, incomingCall);
+                registerPeerEntry(incomingCall.peer);
+                peersMap[incomingCall.peer].call = incomingCall;
+                setupCallEventHandlers(incomingCall.peer, incomingCall);
             });
 
-            // استقبال قناة بيانات واردة من أي عضو
             peer.on('connection', (conn) => {
-                const remoteId = conn.peer;
-                registerPeerEntry(remoteId);
-                peersMap[remoteId].conn = conn;
-                setupDataChannelHandlers(remoteId, conn);
-            });
-
-            peer.on('error', (err) => {
-                console.error('PeerJS Error:', err);
-                if (err.type === 'peer-unavailable') {
-                    showToast('لم يتم العثور على الغرفة! تأكد من صحة الرابط أو أن الأدمن لم يغلقها.', 'error');
-                    updateConnectionStatus('الغرفة غير متاحة', 'red');
-                } else if (err.type === 'unavailable-id') {
-                    currentRoomId = generateRoomId();
-                    peer.destroy();
-                    initializePeer(currentRoomId);
-                } else {
-                    showToast('حدث خطأ في الاتصال بالشبكة.', 'error');
-                }
+                registerPeerEntry(conn.peer);
+                peersMap[conn.peer].conn = conn;
+                setupDataChannelHandlers(conn.peer, conn);
             });
         }
 
         function registerPeerEntry(remoteId) {
             if (!peersMap[remoteId]) {
-                peersMap[remoteId] = {
-                    peerId: remoteId,
-                    name: 'صديق متصل',
-                    isAdmin: (remoteId === currentRoomId),
-                    call: null,
-                    conn: null,
-                    camEnabled: false,
-                    micEnabled: true,
-                    stream: null
-                };
+                peersMap[remoteId] = { peerId: remoteId, name: 'صديق', isAdmin: (remoteId === currentRoomId), call: null, conn: null, camEnabled: false, micEnabled: true, stream: null };
             }
         }
 
-        // الاتصال بطرف محدد (مضيف أو عضو آخر في الشبكة)
         function connectToPeer(targetPeerId, isConnectingToHost = false) {
             if (targetPeerId === myPeerId || (peersMap[targetPeerId] && peersMap[targetPeerId].conn)) return;
-
             registerPeerEntry(targetPeerId);
-            if (isConnectingToHost) {
-                peersMap[targetPeerId].isAdmin = true;
-            }
+            if (isConnectingToHost) peersMap[targetPeerId].isAdmin = true;
 
             const conn = peer.connect(targetPeerId, { reliable: true });
             peersMap[targetPeerId].conn = conn;
@@ -1055,254 +854,90 @@
             call.on('stream', (remoteStream) => {
                 registerPeerEntry(remoteId);
                 peersMap[remoteId].stream = remoteStream;
-
                 createOrUpdateRemoteCard(remoteId);
-                const videoEl = document.getElementById(`video-${remoteId}`);
-                if (videoEl) {
-                    videoEl.srcObject = remoteStream;
-                }
-
-                const hasVideo = remoteStream.getVideoTracks().length > 0 && remoteStream.getVideoTracks()[0].enabled;
-                peersMap[remoteId].camEnabled = hasVideo;
-                updateRemoteCardMediaVisuals(remoteId);
-
+                document.getElementById(`video-${remoteId}`).srcObject = remoteStream;
                 document.getElementById('waitingOverlay').classList.add('hidden');
                 updateConnectionStatus('متصل الآن', 'emerald');
                 updateParticipantsCount();
                 if (!callTimerInterval) startCallTimer();
             });
-
-            call.on('close', () => {
-                removePeerFromRoom(remoteId);
-            });
-
-            call.on('error', () => {
-                removePeerFromRoom(remoteId);
-            });
+            call.on('close', () => removePeerFromRoom(remoteId));
         }
 
         function setupDataChannelHandlers(remoteId, conn) {
             conn.on('open', () => {
-                // إرسال بياناتنا الشخصية وحالة الوسائط فور فتح القناة
-                conn.send({
-                    type: 'metadata',
-                    name: myName,
-                    isAdmin: isHost,
-                    camEnabled: isCamEnabled,
-                    micEnabled: isMicEnabled
-                });
-
-                // إذا كنت أنا الأدمن (المضيف)، أرسل للعضو الجديد قائمة ببقية الأعضاء المتصلين ليرتبط بهم (Mesh)
+                conn.send({ type: 'metadata', name: myName, isAdmin: isHost, camEnabled: isCamEnabled, micEnabled: isMicEnabled });
                 if (isHost) {
-                    const otherPeerIds = Object.keys(peersMap).filter(id => id !== remoteId && peersMap[id].conn && peersMap[id].conn.open);
-                    if (otherPeerIds.length > 0) {
-                        conn.send({
-                            type: 'peer-list',
-                            peers: otherPeerIds
-                        });
-                    }
+                    const others = Object.keys(peersMap).filter(id => id !== remoteId && peersMap[id].conn && peersMap[id].conn.open);
+                    if (others.length > 0) conn.send({ type: 'peer-list', peers: others });
                 }
             });
 
             conn.on('data', (data) => {
                 if (!data || !data.type) return;
-
-                switch (data.type) {
-                    case 'metadata':
-                        registerPeerEntry(remoteId);
-                        const isFirstTime = !peersMap[remoteId].announced;
-                        peersMap[remoteId].name = data.name || 'صديق';
-                        peersMap[remoteId].isAdmin = Boolean(data.isAdmin) || (remoteId === currentRoomId);
-                        peersMap[remoteId].camEnabled = Boolean(data.camEnabled);
-                        peersMap[remoteId].micEnabled = Boolean(data.micEnabled);
-                        peersMap[remoteId].announced = true;
-
-                        createOrUpdateRemoteCard(remoteId);
-                        updateRemoteCardMediaVisuals(remoteId);
-                        updateRemoteCardMicVisuals(remoteId);
-                        refreshMembersAndAdminLists();
-
-                        if (isFirstTime) {
-                            const crownTxt = peersMap[remoteId].isAdmin ? ' 👑' : '';
-                            appendSystemMessage(`انضم ${peersMap[remoteId].name}${crownTxt} إلى الغرفة`);
-                            showToast(`انضم ${peersMap[remoteId].name}${crownTxt} إلى الغرفة!`, 'success');
-                        }
-                        break;
-
-                    case 'peer-list':
-                        // الضيف يتصل ببقية الأعضاء الموجودين في الغرفة لتكوين شبكة جماعية كاملة
-                        if (Array.isArray(data.peers)) {
-                            data.peers.forEach(pId => {
-                                if (pId !== myPeerId && !peersMap[pId]) {
-                                    connectToPeer(pId, false);
-                                }
-                            });
-                        }
-                        break;
-
-                    case 'media-state':
-                        if (!peersMap[remoteId]) return;
-                        if (typeof data.camEnabled === 'boolean') {
-                            peersMap[remoteId].camEnabled = data.camEnabled;
-                            updateRemoteCardMediaVisuals(remoteId);
-                        }
-                        if (typeof data.micEnabled === 'boolean') {
-                            peersMap[remoteId].micEnabled = data.micEnabled;
-                            updateRemoteCardMicVisuals(remoteId);
-                        }
-                        refreshMembersAndAdminLists();
-                        break;
-
-                    case 'chat':
-                        const senderInfo = peersMap[remoteId] || { name: data.sender, isAdmin: false };
-                        appendChatMessage(senderInfo.name, data.text, false, senderInfo.isAdmin);
-                        break;
-
-                    case 'admin-command':
-                        // التحقق من أن الأمر صادر من الأدمن الفعلي للغرفة
-                        if (remoteId === currentRoomId || (peersMap[remoteId] && peersMap[remoteId].isAdmin)) {
-                            executeIncomingAdminCommand(data.command, data.payload);
-                        }
-                        break;
+                if (data.type === 'metadata') {
+                    registerPeerEntry(remoteId);
+                    peersMap[remoteId].name = data.name || 'صديق';
+                    peersMap[remoteId].isAdmin = Boolean(data.isAdmin) || (remoteId === currentRoomId);
+                    peersMap[remoteId].camEnabled = Boolean(data.camEnabled);
+                    peersMap[remoteId].micEnabled = Boolean(data.micEnabled);
+                    createOrUpdateRemoteCard(remoteId);
+                    refreshMembersAndAdminLists();
+                    appendSystemMessage(`انضم ${peersMap[remoteId].name} للغرفة`);
+                } else if (data.type === 'peer-list' && Array.isArray(data.peers)) {
+                    data.peers.forEach(pId => { if (pId !== myPeerId && !peersMap[pId]) connectToPeer(pId, false); });
+                } else if (data.type === 'media-state') {
+                    if (typeof data.camEnabled === 'boolean') peersMap[remoteId].camEnabled = data.camEnabled;
+                    if (typeof data.micEnabled === 'boolean') peersMap[remoteId].micEnabled = data.micEnabled;
+                    refreshMembersAndAdminLists();
+                } else if (data.type === 'chat') {
+                    const s = peersMap[remoteId] || { name: data.sender, isAdmin: false };
+                    appendChatMessage(s.name, data.text, false, s.isAdmin);
+                } else if (data.type === 'admin-command') {
+                    if (remoteId === currentRoomId || (peersMap[remoteId] && peersMap[remoteId].isAdmin)) {
+                        executeIncomingAdminCommand(data.command, data.payload);
+                    }
                 }
             });
-
-            conn.on('close', () => {
-                removePeerFromRoom(remoteId);
-            });
+            conn.on('close', () => removePeerFromRoom(remoteId));
         }
 
-        // إرسال حزمة بيانات لجميع المتصلين في الغرفة
         function broadcastDataToAllPeers(payload) {
-            Object.values(peersMap).forEach(p => {
-                if (p.conn && p.conn.open) {
-                    p.conn.send(payload);
-                }
-            });
+            Object.values(peersMap).forEach(p => { if (p.conn && p.conn.open) p.conn.send(payload); });
         }
 
-        // ==========================================
-        // إدارة بطاقات الفيديو الديناميكية في الشبكة
-        // ==========================================
         function createOrUpdateRemoteCard(remoteId) {
             const p = peersMap[remoteId];
             if (!p) return;
-
             const grid = document.getElementById('participantsGrid');
             let card = document.getElementById(`card-${remoteId}`);
-
             if (!card) {
                 card = document.createElement('div');
                 card.id = `card-${remoteId}`;
-                card.className = 'relative rounded-2xl bg-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center min-h-[210px] transition-all';
+                card.className = 'relative rounded-2xl bg-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center min-h-[210px]';
                 card.innerHTML = `
-                    <video id="video-${remoteId}" autoplay playsinline class="w-full h-full object-cover hidden"></video>
-
+                    <video id="video-${remoteId}" autoplay playsinline class="w-full h-full object-cover"></video>
                     <div id="avatar-${remoteId}" class="flex flex-col items-center justify-center text-center p-6">
-                        <div id="initial-${remoteId}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-3xl font-extrabold text-white shadow-xl mb-3 border-4 border-white/10">
-                            ${p.name.charAt(0).toUpperCase()}
-                        </div>
-                        <h4 id="centerName-${remoteId}" class="text-base sm:text-lg font-bold text-white mb-2 flex items-center gap-1.5">
-                            ${p.isAdmin ? '<span title="مدير الغرفة">👑</span>' : ''}
-                            <span>${escapeHTML(p.name)}</span>
-                        </h4>
-                        <div id="wave-${remoteId}" class="flex items-center justify-center gap-1.5 h-7">
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                        </div>
-                        <span id="mutedText-${remoteId}" class="hidden mt-2 text-xs text-rose-400 flex items-center gap-1">
-                            <i data-lucide="mic-off" class="w-3.5 h-3.5"></i> الميكروفون مكتوم
-                        </span>
+                        <div class="w-20 h-20 rounded-full bg-indigo-600 flex items-center justify-center text-2xl font-bold text-white mb-2">${p.name.charAt(0)}</div>
+                        <h4 class="text-white font-bold">${escapeHTML(p.name)}</h4>
                     </div>
-
-                    <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-2 text-xs font-semibold">
-                        <span id="badgeCrown-${remoteId}" class="${p.isAdmin ? '' : 'hidden'}" title="مدير الغرفة">👑</span>
-                        <span id="badgeName-${remoteId}">${escapeHTML(p.name)}</span>
-                        <i id="badgeMic-${remoteId}" data-lucide="mic" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <div class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-black/70 text-xs text-white">
+                        ${p.isAdmin ? '👑 ' : ''}${escapeHTML(p.name)}
                     </div>
                 `;
                 grid.appendChild(card);
-                if (p.stream) {
-                    document.getElementById(`video-${remoteId}`).srcObject = p.stream;
-                }
-                lucide.createIcons();
-            } else {
-                document.getElementById(`initial-${remoteId}`).textContent = p.name.charAt(0).toUpperCase();
-                document.getElementById(`centerName-${remoteId}`).innerHTML = `${p.isAdmin ? '<span title="مدير الغرفة">👑</span>' : ''}<span>${escapeHTML(p.name)}</span>`;
-                document.getElementById(`badgeName-${remoteId}`).textContent = p.name;
-                const crownEl = document.getElementById(`badgeCrown-${remoteId}`);
-                if (p.isAdmin) crownEl.classList.remove('hidden');
             }
-        }
-
-        function updateRemoteCardMediaVisuals(remoteId) {
-            const p = peersMap[remoteId];
-            if (!p) return;
-            const videoEl = document.getElementById(`video-${remoteId}`);
-            const avatarEl = document.getElementById(`avatar-${remoteId}`);
-            if (!videoEl || !avatarEl) return;
-
-            if (p.camEnabled) {
-                videoEl.classList.remove('hidden');
-                avatarEl.classList.add('hidden');
-            } else {
-                videoEl.classList.add('hidden');
-                avatarEl.classList.remove('hidden');
-                avatarEl.classList.add('flex');
-            }
-        }
-
-        function updateRemoteCardMicVisuals(remoteId) {
-            const p = peersMap[remoteId];
-            if (!p) return;
-            const waveEl = document.getElementById(`wave-${remoteId}`);
-            const mutedTextEl = document.getElementById(`mutedText-${remoteId}`);
-            const badgeMicEl = document.getElementById(`badgeMic-${remoteId}`);
-            if (!waveEl || !mutedTextEl || !badgeMicEl) return;
-
-            if (p.micEnabled) {
-                waveEl.classList.remove('paused-wave');
-                mutedTextEl.classList.add('hidden');
-                badgeMicEl.setAttribute('data-lucide', 'mic');
-                badgeMicEl.classList.replace('text-rose-400', 'text-emerald-400');
-            } else {
-                waveEl.classList.add('paused-wave');
-                mutedTextEl.classList.remove('hidden');
-                badgeMicEl.setAttribute('data-lucide', 'mic-off');
-                badgeMicEl.classList.replace('text-emerald-400', 'text-rose-400');
-            }
-            lucide.createIcons();
         }
 
         function removePeerFromRoom(remoteId) {
             const p = peersMap[remoteId];
             if (!p) return;
-
-            const leftName = p.name || 'أحد الأعضاء';
-            const wasAdmin = p.isAdmin;
-
             const card = document.getElementById(`card-${remoteId}`);
             if (card) card.remove();
-
             delete peersMap[remoteId];
             updateParticipantsCount();
             refreshMembersAndAdminLists();
-
-            appendSystemMessage(`غادر ${leftName} الغرفة`);
-            showToast(`غادر ${leftName} الغرفة.`, 'warning');
-
-            if (wasAdmin) {
-                showToast('غادر مدير الغرفة! يمكنك الاستمرار أو إنشاء غرفة جديدة.', 'info');
-            }
-
-            if (Object.keys(peersMap).length === 0) {
-                document.getElementById('waitingOverlay').classList.remove('hidden');
-                stopCallTimer();
-                updateConnectionStatus('في انتظار انضمام الأصدقاء', 'amber');
-            }
+            appendSystemMessage(`غادر ${p.name} الغرفة`);
         }
 
         function updateParticipantsCount() {
@@ -1311,573 +946,167 @@
             document.getElementById('tabMembersCount').textContent = total;
         }
 
-        // ==========================================
-        // نظام الأدمن والمقالب (Admin & Pranks System)
-        // ==========================================
         function triggerAdminCommand(command, targetOverride = null) {
             if (!isHost) return;
-
             const target = targetOverride || document.getElementById('adminTargetSelect').value;
-            const connectedIds = Object.keys(peersMap);
-
-            if (connectedIds.length === 0) {
-                showToast('لا يوجد أصدقاء في الغرفة حالياً لتنفيذ الأمر عليهم!', 'warning');
-                return;
-            }
-
-            const packet = {
-                type: 'admin-command',
-                command: command,
-                payload: {}
-            };
-
-            if (target === 'ALL') {
-                broadcastDataToAllPeers(packet);
-                announceAdminActionToChat(command, 'الجميع');
-            } else if (peersMap[target] && peersMap[target].conn && peersMap[target].conn.open) {
-                peersMap[target].conn.send(packet);
-                announceAdminActionToChat(command, peersMap[target].name);
-            }
+            const packet = { type: 'admin-command', command: command, payload: {} };
+            if (target === 'ALL') broadcastDataToAllPeers(packet);
+            else if (peersMap[target] && peersMap[target].conn) peersMap[target].conn.send(packet);
+            showToast('تم تنفيذ الأمر بنجاح', 'success');
         }
 
         function sendAdminBroadcast() {
             if (!isHost) return;
-            const input = document.getElementById('broadcastInput');
-            const msg = input.value.trim();
-            if (!msg) {
-                showToast('اكتب نص الرسالة العملاقة أولاً.', 'warning');
-                return;
-            }
-
-            const packet = {
-                type: 'admin-command',
-                command: 'broadcast',
-                payload: { message: msg }
-            };
-
-            broadcastDataToAllPeers(packet);
-            // إظهارها للأدمن أيضاً للتأكيد
+            const msg = document.getElementById('broadcastInput').value.trim();
+            if (!msg) return;
+            broadcastDataToAllPeers({ type: 'admin-command', command: 'broadcast', payload: { message: msg } });
             executeIncomingAdminCommand('broadcast', { message: msg });
-            appendSystemMessage(`👑 إعلان الأدمن: "${msg}"`);
-            input.value = '';
+            document.getElementById('broadcastInput').value = '';
         }
 
-        function announceAdminActionToChat(command, targetName) {
-            const labels = {
-                'jumpscare': `👻 أرسل الأدمن جومب سكير مفاجئ إلى (${targetName})!`,
-                'shake': `📳 فعّل الأدمن زلزال الشاشة على (${targetName})!`,
-                'flip': `🙃 قلب الأدمن شاشة (${targetName}) رأساً على عقب!`,
-                'glitch': `📺 أرسل الأدمن تشويش تلفزيوني على (${targetName})!`,
-                'force-mute': `🔇 قام الأدمن بكتم مايك (${targetName})`,
-                'kick': `🚫 قام الأدمن بطرد (${targetName}) من الغرفة`
-            };
-            const text = labels[command];
-            if (text) {
-                appendSystemMessage(text);
-                broadcastDataToAllPeers({ type: 'chat', sender: '👑 النظام', text: text });
-                showToast(`تم تنفيذ الأمر على ${targetName}`, 'success');
-            }
-        }
-
-        // تنفيذ أوامر الأدمن الواردة على جهاز العضو
         function executeIncomingAdminCommand(command, payload = {}) {
             const body = document.getElementById('appBody');
-
-            switch (command) {
-                case 'jumpscare':
-                    const jsOverlay = document.getElementById('jumpscareOverlay');
-                    jsOverlay.classList.remove('hidden');
-                    jsOverlay.classList.add('flex');
-                    body.classList.add('shake-effect');
-                    playJumpscareSound();
-
-                    setTimeout(() => {
-                        dismissJumpscare();
-                    }, 2200);
-                    break;
-
-                case 'shake':
-                    body.classList.add('shake-effect');
-                    playEarthquakeSound();
-                    showToast('📳 الأدمن يسبب زلزالاً في الغرفة!', 'warning');
-                    setTimeout(() => {
-                        body.classList.remove('shake-effect');
-                    }, 4000);
-                    break;
-
-                case 'flip':
-                    body.classList.add('flip-screen-effect');
-                    showToast('🙃 الأدمن قلب شاشتك رأساً على عقب لمدة 5 ثوانٍ!', 'info');
-                    setTimeout(() => {
-                        body.classList.remove('flip-screen-effect');
-                    }, 5000);
-                    break;
-
-                case 'glitch':
-                    body.classList.add('glitch-effect');
-                    showToast('📺 تشويش مفاجئ من مدير الغرفة!', 'warning');
-                    setTimeout(() => {
-                        body.classList.remove('glitch-effect');
-                    }, 5000);
-                    break;
-
-                case 'force-mute':
-                    if (isMicEnabled && localStream) {
-                        isMicEnabled = false;
-                        localStream.getAudioTracks().forEach(t => t.enabled = false);
-                        updateLocalMediaVisuals();
-                        broadcastDataToAllPeers({ type: 'media-state', micEnabled: false });
-                    }
-                    showToast('🔇 قام مدير الغرفة (الأدمن) بكتم المايك الخاص بك.', 'warning');
-                    break;
-
-                case 'broadcast':
-                    if (payload && payload.message) {
-                        document.getElementById('broadcastMessageText').textContent = payload.message;
-                        const bOverlay = document.getElementById('broadcastOverlay');
-                        bOverlay.classList.remove('hidden');
-                        bOverlay.classList.add('flex');
-                        playChatPopSound();
-                    }
-                    break;
-
-                case 'kick':
-                    showToast('🚫 تم إخراجك من الغرفة بواسطة مدير الغرفة (الأدمن).', 'error');
-                    setTimeout(() => {
-                        leaveRoom();
-                    }, 1800);
-                    break;
+            if (command === 'jumpscare') {
+                const js = document.getElementById('jumpscareOverlay');
+                js.classList.remove('hidden'); js.classList.add('flex');
+                body.classList.add('shake-effect');
+                playJumpscareSound();
+                setTimeout(() => dismissJumpscare(), 2200);
+            } else if (command === 'shake') {
+                body.classList.add('shake-effect');
+                playEarthquakeSound();
+                setTimeout(() => body.classList.remove('shake-effect'), 4000);
+            } else if (command === 'flip') {
+                body.classList.add('flip-screen-effect');
+                setTimeout(() => body.classList.remove('flip-screen-effect'), 5000);
+            } else if (command === 'glitch') {
+                body.classList.add('glitch-effect');
+                setTimeout(() => body.classList.remove('glitch-effect'), 5000);
+            } else if (command === 'force-mute') {
+                if (isMicEnabled && localStream) {
+                    isMicEnabled = false;
+                    localStream.getAudioTracks().forEach(t => t.enabled = false);
+                    updateLocalMediaVisuals();
+                    broadcastDataToAllPeers({ type: 'media-state', micEnabled: false });
+                }
+            } else if (command === 'broadcast') {
+                document.getElementById('broadcastMessageText').textContent = payload.message;
+                const bo = document.getElementById('broadcastOverlay');
+                bo.classList.remove('hidden'); bo.classList.add('flex');
+                playChatPopSound();
+            } else if (command === 'kick') {
+                leaveRoom();
             }
         }
 
         function dismissJumpscare() {
-            const jsOverlay = document.getElementById('jumpscareOverlay');
-            jsOverlay.classList.add('hidden');
-            jsOverlay.classList.remove('flex');
+            document.getElementById('jumpscareOverlay').classList.add('hidden');
             document.getElementById('appBody').classList.remove('shake-effect');
         }
 
         function closeBroadcastAlert() {
-            const bOverlay = document.getElementById('broadcastOverlay');
-            bOverlay.classList.add('hidden');
-            bOverlay.classList.remove('flex');
+            document.getElementById('broadcastOverlay').classList.add('hidden');
         }
 
-        // تحديث قائمة الأعضاء وقائمة أهداف الأدمن
         function refreshMembersAndAdminLists() {
-            const listContainer = document.getElementById('membersListContainer');
-            const targetSelect = document.getElementById('adminTargetSelect');
-            const previousTarget = targetSelect.value;
-
-            // إعادة بناء قائمة الأعضاء
-            let html = `
-                <div class="p-2.5 rounded-xl bg-slate-900/80 border border-sky-500/20 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs flex items-center justify-center border border-sky-500/30">
-                            ${myName.charAt(0).toUpperCase()}
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-white flex items-center gap-1">
-                                ${isHost ? '<span title="مدير الغرفة">👑</span>' : ''}
-                                <span>${escapeHTML(myName)}</span>
-                                <span class="text-[10px] text-sky-400">(أنت)</span>
-                            </p>
-                            <p class="text-[10px] text-slate-400">${isHost ? 'مدير الغرفة' : 'عضو متصل'}</p>
-                        </div>
-                    </div>
-                    <i data-lucide="${isMicEnabled ? 'mic' : 'mic-off'}" class="w-4 h-4 ${isMicEnabled ? 'text-emerald-400' : 'text-rose-400'}"></i>
-                </div>
-            `;
-
-            // إعادة بناء خيارات الأهداف للأدمن
-            let selectHtml = `<option value="ALL">👥 جميع المتصلين في الغرفة (${Object.keys(peersMap).length})</option>`;
-
+            const list = document.getElementById('membersListContainer');
+            let html = `<div class="p-2 rounded bg-slate-900 text-xs text-white">${myName} (أنت)</div>`;
             Object.values(peersMap).forEach(p => {
-                html += `
-                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/10 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 overflow-hidden">
-                            <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 font-bold text-xs flex items-center justify-center border border-indigo-500/30 shrink-0">
-                                ${p.name.charAt(0).toUpperCase()}
-                            </div>
-                            <div class="truncate">
-                                <p class="text-xs font-bold text-white flex items-center gap-1 truncate">
-                                    ${p.isAdmin ? '<span title="مدير الغرفة">👑</span>' : ''}
-                                    <span class="truncate">${escapeHTML(p.name)}</span>
-                                </p>
-                                <p class="text-[10px] text-slate-400">${p.isAdmin ? 'مدير الغرفة' : 'متصل'}</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1 shrink-0">
-                            ${isHost ? `
-                                <button onclick="triggerAdminCommand('force-mute', '${p.peerId}')" title="كتم المايك" class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 transition">
-                                    <i data-lucide="mic-off" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="triggerAdminCommand('jumpscare', '${p.peerId}')" title="إرسال جومب سكير!" class="p-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 text-xs transition">
-                                    👻
-                                </button>
-                                <button onclick="triggerAdminCommand('kick', '${p.peerId}')" title="طرد من الغرفة" class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-600/30 text-slate-300 hover:text-rose-400 transition">
-                                    <i data-lucide="user-x" class="w-3.5 h-3.5"></i>
-                                </button>
-                            ` : ''}
-                            <i data-lucide="${p.micEnabled ? 'mic' : 'mic-off'}" class="w-4 h-4 mr-1 ${p.micEnabled ? 'text-emerald-400' : 'text-rose-400'}"></i>
-                        </div>
-                    </div>
-                `;
-
-                selectHtml += `<option value="${p.peerId}">👤 ${escapeHTML(p.name)}</option>`;
+                html += `<div class="p-2 rounded bg-slate-900 text-xs text-white flex justify-between"><span>${p.name}</span></div>`;
             });
-
-            listContainer.innerHTML = html;
-            targetSelect.innerHTML = selectHtml;
-            if (peersMap[previousTarget]) {
-                targetSelect.value = previousTarget;
-            }
-            lucide.createIcons();
+            list.innerHTML = html;
         }
 
-        // ==========================================
-        // الانتقال لواجهة الغرفة والتحكم بالوسائط
-        // ==========================================
         function enterRoomUI() {
             document.getElementById('lobbyScreen').classList.add('hidden');
             document.getElementById('roomScreen').classList.remove('hidden');
             document.getElementById('roomScreen').classList.add('flex');
             document.getElementById('headerRoomInfo').classList.remove('hidden');
-            document.getElementById('headerRoomInfo').classList.add('flex');
-
             document.getElementById('activeRoomCode').textContent = currentRoomId;
             document.getElementById('localNameLabel').textContent = myName;
-            document.getElementById('localNameCenter').innerHTML = `${isHost ? '<span title="مدير الغرفة">👑</span>' : ''}<span>${escapeHTML(myName)}</span>`;
-            document.getElementById('localInitial').textContent = myName.charAt(0).toUpperCase();
 
-            // إظهار شارات وأزرار الأدمن لمنشئ الغرفة فقط
             if (isHost) {
                 document.getElementById('adminCrownBadge').classList.remove('hidden');
-                document.getElementById('adminCrownBadge').classList.add('flex');
-                document.getElementById('localCrownIcon').classList.remove('hidden');
                 document.getElementById('adminPanelToggleBtn').classList.remove('hidden');
-                document.getElementById('adminPanelToggleBtn').classList.add('flex');
                 document.getElementById('tabAdminBtn').classList.remove('hidden');
-                document.getElementById('tabAdminBtn').classList.add('flex');
             }
-
-            const localVideo = document.getElementById('localVideo');
-            localVideo.srcObject = localStream;
-
+            document.getElementById('localVideo').srcObject = localStream;
             updateLocalMediaVisuals();
-            refreshMembersAndAdminLists();
         }
 
         function updateLocalMediaVisuals() {
-            const localVideo = document.getElementById('localVideo');
-            const localAvatar = document.getElementById('localAvatarOverlay');
-            const camBtn = document.getElementById('toggleCamBtn');
-            const camIcon = document.getElementById('camIcon');
-            const micBtn = document.getElementById('toggleMicBtn');
-            const micIcon = document.getElementById('micIcon');
-            const localWave = document.getElementById('localWave');
-
-            if (isCamEnabled || isScreenSharing) {
-                localVideo.classList.remove('hidden');
-                localAvatar.classList.add('hidden');
-                camBtn.classList.remove('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
-                camIcon.setAttribute('data-lucide', 'video');
-            } else {
-                localVideo.classList.add('hidden');
-                localAvatar.classList.remove('hidden');
-                localAvatar.classList.add('flex');
-                camBtn.classList.add('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
-                camIcon.setAttribute('data-lucide', 'video-off');
-            }
-
-            if (isMicEnabled) {
-                micBtn.classList.remove('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
-                micIcon.setAttribute('data-lucide', 'mic');
-                localWave.classList.remove('paused-wave');
-            } else {
-                micBtn.classList.add('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
-                micIcon.setAttribute('data-lucide', 'mic-off');
-                localWave.classList.add('paused-wave');
-            }
-
-            lucide.createIcons();
-            refreshMembersAndAdminLists();
+            const lv = document.getElementById('localVideo');
+            const la = document.getElementById('localAvatarOverlay');
+            if (isCamEnabled) { lv.classList.remove('hidden'); la.classList.add('hidden'); }
+            else { lv.classList.add('hidden'); la.classList.remove('hidden'); }
         }
 
         function toggleMic() {
             if (!localStream) return;
-            const audioTracks = localStream.getAudioTracks();
-            if (audioTracks.length === 0) {
-                showToast('لا يوجد ميكروفون متصل.', 'warning');
-                return;
-            }
-
             isMicEnabled = !isMicEnabled;
-            audioTracks.forEach(track => track.enabled = isMicEnabled);
-            updateLocalMediaVisuals();
-
+            localStream.getAudioTracks().forEach(t => t.enabled = isMicEnabled);
             broadcastDataToAllPeers({ type: 'media-state', micEnabled: isMicEnabled });
         }
 
         async function toggleCamera() {
             if (!localStream) return;
-
-            if (localStream.getVideoTracks().length === 0) {
-                try {
-                    const videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
-                    const videoTrack = videoStream.getVideoTracks()[0];
-                    localStream.addTrack(videoTrack);
-                    
-                    Object.values(peersMap).forEach(p => {
-                        if (p.call && p.call.peerConnection) {
-                            const sender = p.call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
-                            if (sender) {
-                                sender.replaceTrack(videoTrack);
-                            } else {
-                                const newCall = peer.call(p.peerId, localStream);
-                                p.call = newCall;
-                                setupCallEventHandlers(p.peerId, newCall);
-                            }
-                        }
-                    });
-
-                    document.getElementById('localVideo').srcObject = localStream;
-                    isCamEnabled = true;
-                    updateLocalMediaVisuals();
-                    broadcastDataToAllPeers({ type: 'media-state', camEnabled: true });
-                    showToast('تم تشغيل الكاميرا بنجاح', 'success');
-                } catch (err) {
-                    showToast('تعذر الوصول إلى الكاميرا.', 'error');
-                }
-                return;
-            }
-
             isCamEnabled = !isCamEnabled;
-            localStream.getVideoTracks().forEach(track => track.enabled = isCamEnabled);
-            updateLocalMediaVisuals();
-
-            broadcastDataToAllPeers({ type: 'media-state', camEnabled: isCamEnabled });
-        }
-
-        async function toggleScreenShare() {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-                showToast('متصفحك لا يدعم ميزة مشاركة الشاشة.', 'warning');
-                return;
-            }
-
-            if (!isScreenSharing) {
-                try {
-                    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
-                    const screenTrack = screenStream.getVideoTracks()[0];
-
-                    Object.values(peersMap).forEach(p => {
-                        if (p.call && p.call.peerConnection) {
-                            const sender = p.call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
-                            if (sender) sender.replaceTrack(screenTrack);
-                        }
-                    });
-
-                    const localVideo = document.getElementById('localVideo');
-                    localVideo.srcObject = screenStream;
-                    localVideo.classList.remove('mirror-video');
-
-                    isScreenSharing = true;
-                    updateLocalMediaVisuals();
-                    broadcastDataToAllPeers({ type: 'media-state', camEnabled: true });
-
-                    screenTrack.onended = () => {
-                        stopScreenShare();
-                    };
-
-                    showToast('أنت تشارك شاشتك الآن', 'info');
-                } catch (err) {
-                    console.warn('تم إلغاء مشاركة الشاشة:', err);
-                }
-            } else {
-                stopScreenShare();
-            }
-        }
-
-        function stopScreenShare() {
-            if (screenStream) {
-                screenStream.getTracks().forEach(track => track.stop());
-                screenStream = null;
-            }
-            isScreenSharing = false;
-
-            const localVideo = document.getElementById('localVideo');
-            localVideo.srcObject = localStream;
-            localVideo.classList.add('mirror-video');
-
-            if (localStream) {
-                const videoTrack = localStream.getVideoTracks()[0];
-                Object.values(peersMap).forEach(p => {
-                    if (p.call && p.call.peerConnection && videoTrack) {
-                        const sender = p.call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
-                        if (sender) sender.replaceTrack(videoTrack);
-                    }
-                });
-            }
-
+            localStream.getVideoTracks().forEach(t => t.enabled = isCamEnabled);
             updateLocalMediaVisuals();
             broadcastDataToAllPeers({ type: 'media-state', camEnabled: isCamEnabled });
         }
+
+        function toggleScreenShare() {}
 
         function leaveRoom() {
-            stopCallTimer();
-            if (screenStream) screenStream.getTracks().forEach(t => t.stop());
             if (localStream) localStream.getTracks().forEach(t => t.stop());
-            Object.values(peersMap).forEach(p => {
-                if (p.call) p.call.close();
-                if (p.conn) p.conn.close();
-            });
             if (peer) peer.destroy();
-
             window.history.replaceState({}, document.title, window.location.pathname);
             window.location.reload();
         }
 
         function copyRoomLink() {
-            const shareUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomId}`;
-            copyTextToClipboard(shareUrl, 'تم نسخ رابط الغرفة المباشر! أرسله لأصدقائك الآن.');
+            navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?room=${currentRoomId}`);
+            showToast('تم نسخ رابط الغرفة بنجاح!', 'success');
         }
 
         function copyRoomCodeOnly() {
-            copyTextToClipboard(currentRoomId, 'تم نسخ رمز الغرفة.');
-        }
-
-        function copyTextToClipboard(text, successMsg) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            tempInput.style.position = 'fixed';
-            tempInput.style.opacity = '0';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMsg, 'success');
-            } catch (err) {
-                showToast('تعذر النسخ التلقائي، يرجى نسخ الرابط من شريط العنوان.', 'error');
-            }
-            document.body.removeChild(tempInput);
+            navigator.clipboard.writeText(currentRoomId);
+            showToast('تم نسخ رمز الغرفة.', 'success');
         }
 
         function updateConnectionStatus(text, color) {
-            const dot = document.getElementById('connectionDot');
-            const label = document.getElementById('connectionStatusText');
-            label.textContent = text;
-
-            dot.className = 'w-2.5 h-2.5 rounded-full ';
-            if (color === 'emerald') {
-                dot.classList.add('bg-emerald-400');
-            } else if (color === 'red') {
-                dot.classList.add('bg-rose-500');
-            } else {
-                dot.classList.add('bg-amber-400', 'animate-pulse');
-            }
+            document.getElementById('connectionStatusText').textContent = text;
         }
 
         function startCallTimer() {
-            stopCallTimer();
-            callSeconds = 0;
             const badge = document.getElementById('callTimerBadge');
-            const timerEl = document.getElementById('callTimer');
             badge.classList.remove('hidden');
             badge.classList.add('flex');
-
             callTimerInterval = setInterval(() => {
                 callSeconds++;
                 const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
                 const secs = String(callSeconds % 60).padStart(2, '0');
-                timerEl.textContent = `${mins}:${secs}`;
+                document.getElementById('callTimer').textContent = `${mins}:${secs}`;
             }, 1000);
         }
 
-        function stopCallTimer() {
-            if (callTimerInterval) {
-                clearInterval(callTimerInterval);
-                callTimerInterval = null;
-            }
-            document.getElementById('callTimerBadge').classList.add('hidden');
-            document.getElementById('callTimer').textContent = '00:00';
-        }
-
-        // ==========================================
-        // التبويبات والدردشة الفورية بين المتصفحات
-        // ==========================================
         function toggleSidePanel(forceTab = null) {
             const panel = document.getElementById('sidePanel');
-            if (forceTab) {
-                panel.classList.remove('hidden');
-                panel.classList.add('flex');
-                switchSideTab(forceTab);
-                return;
-            }
+            if (forceTab) { panel.classList.remove('hidden'); switchSideTab(forceTab); return; }
             panel.classList.toggle('hidden');
-            panel.classList.toggle('flex');
         }
 
         function switchSideTab(tabName) {
             activeSideTab = tabName;
-            const panel = document.getElementById('sidePanel');
-            panel.classList.remove('hidden');
-            panel.classList.add('flex');
-
-            const views = {
-                chat: document.getElementById('viewChat'),
-                members: document.getElementById('viewMembers'),
-                admin: document.getElementById('viewAdmin')
-            };
-
-            const btns = {
-                chat: document.getElementById('tabChatBtn'),
-                members: document.getElementById('tabMembersBtn'),
-                admin: document.getElementById('tabAdminBtn')
-            };
-
-            Object.keys(views).forEach(k => {
-                if (k === tabName) {
-                    views[k].classList.remove('hidden');
-                    views[k].classList.add('flex');
-                } else {
-                    views[k].classList.add('hidden');
-                    views[k].classList.remove('flex');
-                }
-            });
-
-            // تحديث تنسيق الأزرار
-            btns.chat.className = tabName === 'chat'
-                ? 'flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center gap-1.5 transition'
-                : 'flex-1 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 flex items-center justify-center gap-1.5 transition';
-
-            btns.members.className = tabName === 'members'
-                ? 'flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 flex items-center justify-center gap-1.5 transition'
-                : 'flex-1 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 flex items-center justify-center gap-1.5 transition';
-
-            if (isHost) {
-                btns.admin.className = tabName === 'admin'
-                    ? 'flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-amber-500/25 text-amber-300 border border-amber-500/40 flex items-center justify-center gap-1 transition'
-                    : 'flex-1 py-2 px-2 rounded-xl text-xs font-bold text-amber-300/80 hover:text-amber-300 hover:bg-amber-500/10 flex items-center justify-center gap-1 transition';
-            }
-
-            if (tabName === 'chat') {
-                unreadMessagesCount = 0;
-                const badge = document.getElementById('unreadBadge');
-                badge.classList.add('hidden');
-                badge.textContent = '0';
-            }
+            ['viewChat', 'viewMembers', 'viewAdmin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            if (tabName === 'chat') document.getElementById('viewChat').classList.remove('hidden');
+            if (tabName === 'members') document.getElementById('viewMembers').classList.remove('hidden');
+            if (tabName === 'admin') document.getElementById('viewAdmin').classList.remove('hidden');
         }
 
         function sendQuickEmoji(emoji) {
-            if (Object.keys(peersMap).length === 0) {
-                showToast('انتظر انضمام أصدقائك لإرسال الإيموجي.', 'warning');
-                return;
-            }
-            broadcastDataToAllPeers({
-                type: 'chat',
-                sender: myName,
-                text: emoji
-            });
+            broadcastDataToAllPeers({ type: 'chat', sender: myName, text: emoji });
             appendChatMessage(myName, emoji, true, isHost);
         }
 
@@ -1886,76 +1115,33 @@
             const input = document.getElementById('chatInput');
             const text = input.value.trim();
             if (!text) return;
-
-            if (Object.keys(peersMap).length === 0) {
-                showToast('لا يوجد متصلون آخرون في الغرفة حالياً.', 'warning');
-                return;
-            }
-
-            broadcastDataToAllPeers({
-                type: 'chat',
-                sender: myName,
-                text: text
-            });
-
+            broadcastDataToAllPeers({ type: 'chat', sender: myName, text: text });
             appendChatMessage(myName, text, true, isHost);
             input.value = '';
         }
 
         function appendSystemMessage(text) {
             const container = document.getElementById('chatMessages');
-            if (container.children.length === 1 && container.children[0].classList.contains('text-center')) {
-                container.innerHTML = '';
-            }
-
-            const sysEl = document.createElement('div');
-            sysEl.className = 'self-center my-1 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-slate-300 text-center';
-            sysEl.textContent = text;
-            container.appendChild(sysEl);
+            const div = document.createElement('div');
+            div.className = 'self-center my-1 px-3 py-1 rounded-full bg-white/5 text-[11px] text-slate-300';
+            div.textContent = text;
+            container.appendChild(div);
             container.scrollTop = container.scrollHeight;
         }
 
-        function appendChatMessage(sender, text, isMe, senderIsAdmin = false) {
+        function appendChatMessage(sender, text, isMe, isAdmin) {
             const container = document.getElementById('chatMessages');
-            if (container.children.length === 1 && container.children[0].classList.contains('text-center')) {
-                container.innerHTML = '';
-            }
-
-            const msgWrapper = document.createElement('div');
-            msgWrapper.className = `flex flex-col max-w-[88%] ${isMe ? 'self-start items-start' : 'self-end items-end'}`;
-
-            const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-            const crownBadge = senderIsAdmin ? '👑 ' : '';
-
-            msgWrapper.innerHTML = `
-                <span class="text-[11px] text-slate-400 mb-1 px-1">${isMe ? `${crownBadge}أنت` : `${crownBadge}${escapeHTML(sender)}`} • ${timeNow}</span>
-                <div class="px-3.5 py-2 rounded-2xl text-sm leading-relaxed break-words ${
-                    isMe 
-                    ? 'bg-sky-500 text-slate-950 font-semibold rounded-tr-sm' 
-                    : 'bg-slate-800 text-white border border-white/10 rounded-tl-sm'
-                }">
-                    ${escapeHTML(text)}
-                </div>
-            `;
-
-            container.appendChild(msgWrapper);
+            const div = document.createElement('div');
+            div.className = `flex flex-col max-w-[88%] ${isMe ? 'self-start items-start' : 'self-end items-end'}`;
+            div.innerHTML = `<span class="text-[11px] text-slate-400 mb-1">${sender}</span><div class="px-3.5 py-2 rounded-2xl text-sm ${isMe ? 'bg-sky-500 text-slate-950 font-semibold' : 'bg-slate-800 text-white'}">${escapeHTML(text)}</div>`;
+            container.appendChild(div);
             container.scrollTop = container.scrollHeight;
-
-            const panel = document.getElementById('sidePanel');
-            if (!isMe && (panel.classList.contains('hidden') || activeSideTab !== 'chat')) {
-                unreadMessagesCount++;
-                const badge = document.getElementById('unreadBadge');
-                badge.textContent = unreadMessagesCount;
-                badge.classList.remove('hidden');
-                playChatPopSound();
-                showToast(`💬 ${sender}: ${text}`, 'info');
-            }
         }
 
         function escapeHTML(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
         }
     </script>
 </body>
