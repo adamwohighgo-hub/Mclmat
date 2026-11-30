@@ -1,0 +1,1221 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل لايف | مكالمات صوتية ومرئية فورية</title>
+    
+    <!-- استيراد خط القاهرة العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- مكتبة PeerJS للاتصال المباشر Peer-to-Peer بدون سيرفر خلفي -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#090d16',
+                        cardGlass: 'rgba(17, 25, 40, 0.75)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* تأثير الزجاج (Glassmorphism) */
+        .glass-panel {
+            background: rgba(17, 25, 40, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        /* عكس الفيديو المحلي ليبدو كالمرآة */
+        .mirror-video {
+            transform: scaleX(-1);
+        }
+
+        /* أنيميشن الموجات الصوتية عند التحدث */
+        @keyframes soundWave {
+            0%, 100% { height: 8px; }
+            50% { height: 28px; }
+        }
+
+        .wave-bar {
+            width: 4px;
+            background: linear-gradient(to top, #38bdf8, #818cf8);
+            border-radius: 9999px;
+            animation: soundWave 1s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+
+        .paused-wave .wave-bar {
+            animation-play-state: paused;
+            height: 6px !important;
+            opacity: 0.4;
+        }
+
+        /* تخصيص شريط التمرير للدردشة */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+
+    <!-- نظام الإشعارات العائمة (Toast Notifications) -->
+    <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-full max-w-md px-4 pointer-events-none"></div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="w-full py-4 px-6 border-b border-white/10 glass-panel sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <i data-lucide="radio" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">تواصل لايف</h1>
+                    <p class="text-xs text-slate-400">مكالمات مشفرة مباشرة بدون خوادم تخزين</p>
+                </div>
+            </div>
+
+            <!-- مؤشر حالة الاتصال في الغرفة -->
+            <div id="headerRoomInfo" class="hidden items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-white/10 text-xs">
+                    <span id="connectionDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="connectionStatusText" class="text-slate-300 font-medium">جاري التجهيز...</span>
+                </div>
+                <button onclick="copyRoomLink()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-sm font-semibold transition active:scale-95">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>نسخ رابط الغرفة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+
+        <!-- 1. شاشة البداية (Lobby / Setup Screen) -->
+        <section id="lobbyScreen" class="w-full max-w-xl glass-panel rounded-3xl p-6 sm:p-8 transition-all duration-300">
+            
+            <!-- تنبيه في حال فتح رابط دعوة مباشر -->
+            <div id="inviteBanner" class="hidden mb-6 p-4 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 rounded-xl bg-indigo-500/30 text-indigo-300">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white">تمت دعوتك إلى غرفة محادثة!</p>
+                        <p class="text-xs text-indigo-200">رمز الغرفة: <span id="invitedRoomIdDisplay" class="font-mono font-bold"></span></p>
+                    </div>
+                </div>
+                <button onclick="clearInvite()" class="text-xs text-slate-400 hover:text-white underline">إلغاء الدعوة</button>
+            </div>
+
+            <div class="text-center mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">ابدأ تواصلك الفوري الآن</h2>
+                <p class="text-sm text-slate-400">أنشئ غرفة خاصة في ثوانٍ وشارك الرابط مع أصدقائك</p>
+            </div>
+
+            <!-- إدخال الاسم المستعار -->
+            <div class="mb-5">
+                <label for="userNameInput" class="block text-sm font-semibold text-slate-300 mb-2">الاسم المستعار</label>
+                <div class="relative">
+                    <i data-lucide="user" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="userNameInput" placeholder="اكتب اسمك هنا (مثال: أحمد)" maxlength="25"
+                        class="w-full bg-slate-900/70 border border-white/10 rounded-xl py-3 pr-11 pl-4 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition">
+                </div>
+            </div>
+
+            <!-- اختيار نوع المكالمة -->
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-slate-300 mb-2">وضع الدخول للمكالمة</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="modeVideoBtn" onclick="selectCallMode('video')"
+                        class="mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-sky-500 bg-sky-500/15 text-white transition">
+                        <i data-lucide="video" class="w-6 h-6 text-sky-400"></i>
+                        <span class="text-sm font-bold">مكالمة فيديو</span>
+                        <span class="text-[11px] text-slate-400">صوت وصورة عالية الجودة</span>
+                    </button>
+
+                    <button type="button" id="modeAudioBtn" onclick="selectCallMode('audio')"
+                        class="mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border border-white/10 bg-slate-900/50 text-slate-300 hover:bg-slate-800/60 transition">
+                        <i data-lucide="mic" class="w-6 h-6 text-emerald-400"></i>
+                        <span class="text-sm font-bold">مكالمة صوتية فقط</span>
+                        <span class="text-[11px] text-slate-400">توفير البيانات وبدون كاميرا</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات (إنشاء غرفة أو الانضمام) -->
+            <div id="createActionSection" class="space-y-4">
+                <button onclick="startCreateRoom()" id="createRoomBtn"
+                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    <span>إنشاء غرفة جديدة وبدء المكالمة</span>
+                </button>
+
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-white/10"></div>
+                    <span class="flex-shrink mx-4 text-xs text-slate-500">أو الانضمام برمز غرفة</span>
+                    <div class="flex-grow border-t border-white/10"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="joinRoomCodeInput" placeholder="ألصق رمز الغرفة أو الرابط هنا..."
+                        class="flex-grow bg-slate-900/70 border border-white/10 rounded-xl py-3 px-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+                    <button onclick="startJoinRoom()" id="joinRoomBtn"
+                        class="py-3 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-white font-bold text-sm flex items-center justify-center gap-2 transition whitespace-nowrap">
+                        <i data-lucide="log-in" class="w-4 h-4 text-indigo-400"></i>
+                        <span>انضمام للغرفة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- زر الانضمام المباشر في حال فتح رابط دعوة -->
+            <div id="directInviteActionSection" class="hidden">
+                <button onclick="joinInvitedRoom()"
+                    class="w-full py-4 px-6 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition transform active:scale-[0.98]">
+                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    <span>دخول الغرفة المدعو إليها الآن</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. شاشة الغرفة النشطة (Active Call Room) -->
+        <section id="roomScreen" class="hidden w-full max-w-7xl flex-col lg:flex-row gap-4 h-[calc(100vh-115px)] min-h-[540px]">
+            
+            <!-- منطقة الفيديو والصوت الرئيسية -->
+            <div class="flex-grow flex flex-col glass-panel rounded-3xl p-3 sm:p-4 relative overflow-hidden">
+                
+                <!-- شريط معلومات الغرفة العلوي داخل البطاقة -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10 z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-400">رمز الغرفة:</span>
+                        <code id="activeRoomCode" class="px-2.5 py-1 rounded-lg bg-slate-900/90 text-sky-400 font-mono text-xs sm:text-sm font-bold border border-white/10 select-all">---</code>
+                        <button onclick="copyRoomCodeOnly()" title="نسخ الرمز فقط" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- مؤقت مدة المكالمة -->
+                    <div id="callTimerBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="callTimer">00:00</span>
+                    </div>
+                </div>
+
+                <!-- شبكة عرض المشاركين (فيديو / صور رمزية) -->
+                <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 relative overflow-hidden">
+                    
+                    <!-- بطاقة الطرف الآخر (Remote Peer) -->
+                    <div id="remoteContainer" class="relative rounded-2xl bg-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center min-h-[220px]">
+                        <!-- عنصر الفيديو للطرف الآخر -->
+                        <video id="remoteVideo" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+
+                        <!-- حالة انتظار انضمام الصديق -->
+                        <div id="waitingOverlay" class="flex flex-col items-center justify-center text-center p-6 max-w-sm">
+                            <div class="relative mb-4">
+                                <div class="w-20 h-20 rounded-full bg-sky-500/10 border border-sky-500/30 flex items-center justify-center animate-pulse">
+                                    <i data-lucide="users" class="w-9 h-9 text-sky-400"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1">في انتظار انضمام صديقك...</h3>
+                            <p class="text-xs text-slate-400 mb-4 leading-relaxed">انسخ رابط الغرفة وأرسله لصديقك، وبمجرد فتحه للرابط سيبدأ الاتصال تلقائياً.</p>
+                            <button onclick="copyRoomLink()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition shadow-lg shadow-sky-500/20">
+                                <i data-lucide="link" class="w-4 h-4"></i>
+                                <span>مشاركة رابط الغرفة المباشر</span>
+                            </button>
+                        </div>
+
+                        <!-- واجهة الصوت / إغلاق الكاميرا للطرف الآخر -->
+                        <div id="remoteAvatarOverlay" class="hidden flex-col items-center justify-center text-center p-6">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-3xl font-extrabold text-white shadow-xl mb-4 border-4 border-white/10" id="remoteInitial">
+                                ؟
+                            </div>
+                            <h4 id="remoteNameCenter" class="text-lg font-bold text-white mb-2">صديقك</h4>
+                            <!-- موجات صوتية متحركة -->
+                            <div id="remoteWave" class="flex items-center justify-center gap-1.5 h-8">
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                            </div>
+                            <span id="remoteMutedIndicator" class="hidden mt-2 text-xs text-rose-400 flex items-center gap-1">
+                                <i data-lucide="mic-off" class="w-3.5 h-3.5"></i> الميكروفون مكتوم
+                            </span>
+                        </div>
+
+                        <!-- شارة اسم الطرف الآخر أسفل البطاقة -->
+                        <div id="remoteBadge" class="hidden absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-2 text-xs font-semibold">
+                            <span id="remoteNameLabel">الطرف الآخر</span>
+                            <i id="remoteBadgeMicIcon" data-lucide="mic" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة المستخدم المحلي (Local User) -->
+                    <div id="localContainer" class="relative rounded-2xl bg-slate-900/90 border border-white/10 overflow-hidden flex items-center justify-center min-h-[220px]">
+                        <video id="localVideo" autoplay muted playsinline class="w-full h-full object-cover mirror-video hidden"></video>
+
+                        <!-- واجهة الصوت / إغلاق الكاميرا للمستخدم المحلي -->
+                        <div id="localAvatarOverlay" class="flex flex-col items-center justify-center text-center p-6">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-sky-500 to-teal-500 flex items-center justify-center text-3xl font-extrabold text-white shadow-xl mb-4 border-4 border-white/10" id="localInitial">
+                                أ
+                            </div>
+                            <h4 id="localNameCenter" class="text-lg font-bold text-white mb-2">أنت</h4>
+                            <!-- موجات صوتية متحركة -->
+                            <div id="localWave" class="flex items-center justify-center gap-1.5 h-8">
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- شارة اسم المستخدم المحلي -->
+                        <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-2 text-xs font-semibold">
+                            <span id="localNameLabel">أنت</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">أنت</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط أزرار التحكم السفلي -->
+                <div class="pt-4 mt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 z-10">
+                    
+                    <!-- كتم / تشغيل الميكروفون -->
+                    <button id="toggleMicBtn" onclick="toggleMic()" title="كتم / تشغيل الصوت"
+                        class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass-button flex items-center justify-center text-white hover:border-sky-500/50">
+                        <i id="micIcon" data-lucide="mic" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+
+                    <!-- إيقاف / تشغيل الكاميرا -->
+                    <button id="toggleCamBtn" onclick="toggleCamera()" title="تشغيل / إيقاف الكاميرا"
+                        class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass-button flex items-center justify-center text-white hover:border-sky-500/50">
+                        <i id="camIcon" data-lucide="video" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+
+                    <!-- مشاركة الشاشة -->
+                    <button id="shareScreenBtn" onclick="toggleScreenShare()" title="مشاركة الشاشة"
+                        class="hidden sm:flex w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass-button items-center justify-center text-white hover:border-indigo-500/50">
+                        <i id="screenIcon" data-lucide="monitor-up" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+
+                    <!-- فتح / إغلاق الدردشة الجانبية -->
+                    <button id="toggleChatBtn" onclick="toggleChatPanel()" title="الدردشة النصية"
+                        class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass-button flex items-center justify-center text-white hover:border-emerald-500/50">
+                        <i data-lucide="message-square" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        <span id="unreadBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- إنهاء المكالمة -->
+                    <button onclick="leaveRoom()" title="إنهاء المكالمة والمغادرة"
+                        class="px-5 h-12 sm:h-14 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 transition transform active:scale-95">
+                        <i data-lucide="phone-off" class="w-5 h-5"></i>
+                        <span class="text-sm hidden sm:inline">إنهاء</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- لوحة الدردشة النصية الجانبية (PeerJS DataChannel) -->
+            <aside id="chatPanel" class="hidden lg:flex flex-col w-full lg:w-80 xl:w-96 glass-panel rounded-3xl overflow-hidden border border-white/10">
+                <div class="p-4 border-b border-white/10 flex items-center justify-between bg-slate-900/40">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="messages-square" class="w-5 h-5 text-sky-400"></i>
+                        <h3 class="font-bold text-sm text-white">الدردشة الفورية للغرفة</h3>
+                    </div>
+                    <button onclick="toggleChatPanel()" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-slate-400">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- منطقة الرسائل -->
+                <div id="chatMessages" class="flex-grow p-4 overflow-y-auto space-y-3 flex flex-col">
+                    <div class="text-center my-auto text-xs text-slate-500 px-4">
+                        الرسائل هنا تنتقل مباشرة بينك وبين صديقك (P2P) ولا يتم حفظها في أي قاعدة بيانات.
+                    </div>
+                </div>
+
+                <!-- نموذج إرسال رسالة -->
+                <form onsubmit="sendChatMessage(event)" class="p-3 border-t border-white/10 bg-slate-900/40 flex gap-2">
+                    <input type="text" id="chatInput" placeholder="اكتب رسالة لصديقك..." autocomplete="off"
+                        class="flex-grow bg-slate-950/70 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                    <button type="submit" class="p-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition flex items-center justify-center">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="py-3 px-6 text-center text-xs text-slate-500 border-t border-white/5">
+        يعتمد الاتصال على تقنية WebRTC المباشرة بين المتصفحات • خصوصية تامة وبدون قواعد بيانات
+    </footer>
+
+    <!-- منطق التطبيق الكامل -->
+    <script>
+        // تهيئة أيقونات Lucide عند تحميل الصفحة
+        lucide.createIcons();
+
+        // متغيرات الحالة العامة للتطبيق
+        let peer = null;
+        let currentCall = null;
+        let dataConnection = null;
+        let localStream = null;
+        let screenStream = null;
+        
+        let myName = '';
+        let remoteName = 'صديقك';
+        let selectedMode = 'video'; // 'video' أو 'audio'
+        let currentRoomId = '';
+        let invitedRoomId = null;
+        let isHost = false;
+
+        let isMicEnabled = true;
+        let isCamEnabled = true;
+        let isScreenSharing = false;
+        let unreadMessagesCount = 0;
+        let callTimerInterval = null;
+        let callSeconds = 0;
+
+        // خوادم STUN المجانية من Google لضمان تخطي جدران الحماية NAT
+        const peerConfig = {
+            config: {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' },
+                    { urls: 'stun:stun2.l.google.com:19302' },
+                    { urls: 'stun:stun3.l.google.com:19302' },
+                    { urls: 'stun:stun4.l.google.com:19302' }
+                ]
+            },
+            debug: 1
+        };
+
+        // فحص الرابط عند فتح الصفحة لمعرفة ما إذا كان هناك رمز غرفة في الـ URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hashRoom = window.location.hash.replace('#', '').trim();
+            const paramRoom = urlParams.get('room');
+
+            const detectedRoom = paramRoom || hashRoom;
+            if (detectedRoom && detectedRoom.length >= 4) {
+                invitedRoomId = detectedRoom;
+                document.getElementById('inviteBanner').classList.remove('hidden');
+                document.getElementById('invitedRoomIdDisplay').textContent = invitedRoomId;
+                document.getElementById('createActionSection').classList.add('hidden');
+                document.getElementById('directInviteActionSection').classList.remove('hidden');
+            }
+
+            // استرجاع الاسم المحفوظ محلياً إن وجد لتسهيل التجربة
+            const savedName = localStorage.getItem('tawasul_username');
+            if (savedName) {
+                document.getElementById('userNameInput').value = savedName;
+            }
+        });
+
+        // إلغاء وضع الدعوة والعودة للواجهة القياسية
+        function clearInvite() {
+            invitedRoomId = null;
+            window.history.replaceState({}, document.title, window.location.pathname);
+            document.getElementById('inviteBanner').classList.add('hidden');
+            document.getElementById('createActionSection').classList.remove('hidden');
+            document.getElementById('directInviteActionSection').classList.add('hidden');
+        }
+
+        // نظام الإشعارات العائمة (بديل احترافي لـ alert)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/50 text-rose-200',
+                warning: 'bg-amber-950/90 border-amber-500/50 text-amber-200',
+                info: 'bg-slate-900/90 border-sky-500/50 text-sky-200'
+            };
+
+            const icons = {
+                success: 'check-circle-2',
+                error: 'alert-circle',
+                warning: 'alert-triangle',
+                info: 'info'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-2xl transition-all duration-300 transform translate-y-[-10px] opacity-0 ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+                <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0"></i>
+                <span class="text-sm font-medium leading-snug">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-[-10px]', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // التبديل بين وضع مكالمة الفيديو أو الصوت فقط في الشاشة الرئيسية
+        function selectCallMode(mode) {
+            selectedMode = mode;
+            const videoBtn = document.getElementById('modeVideoBtn');
+            const audioBtn = document.getElementById('modeAudioBtn');
+
+            if (mode === 'video') {
+                videoBtn.className = 'mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-sky-500 bg-sky-500/15 text-white transition';
+                audioBtn.className = 'mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border border-white/10 bg-slate-900/50 text-slate-300 hover:bg-slate-800/60 transition';
+            } else {
+                audioBtn.className = 'mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/15 text-white transition';
+                videoBtn.className = 'mode-btn flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border border-white/10 bg-slate-900/50 text-slate-300 hover:bg-slate-800/60 transition';
+            }
+        }
+
+        // توليد معرف غرفة قصير ومميز وسهل القراءة
+        function generateRoomId() {
+            const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+            let result = 'room-';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        // التحقق من الاسم المدخل
+        function validateAndGetUserName() {
+            const input = document.getElementById('userNameInput').value.trim();
+            if (!input) {
+                showToast('يرجى كتابة اسمك المستعار أولاً قبل المتابعة.', 'warning');
+                document.getElementById('userNameInput').focus();
+                return null;
+            }
+            localStorage.setItem('tawasul_username', input);
+            return input;
+        }
+
+        // الحصول على بث الكاميرا والميكروفون مع معالجة شاملة للأخطاء
+        async function setupLocalMedia() {
+            const wantsVideo = selectedMode === 'video';
+            
+            try {
+                // طلب الصلاحيات حسب اختيار المستخدم
+                localStream = await navigator.mediaDevices.getUserMedia({
+                    video: wantsVideo ? { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' } : false,
+                    audio: { echoCancellation: true, noiseSuppression: true }
+                });
+
+                isCamEnabled = wantsVideo && localStream.getVideoTracks().length > 0;
+                isMicEnabled = localStream.getAudioTracks().length > 0;
+                return true;
+
+            } catch (err) {
+                console.warn('خطأ في الوصول للوسائط:', err);
+
+                // إذا فشل الفيديو (مثلاً لا توجد كاميرا)، نحاول الدخول بالصوت فقط تلقائياً
+                if (wantsVideo) {
+                    try {
+                        showToast('تعذر تشغيل الكاميرا، سيتم محاولة الدخول كمكالمة صوتية فقط...', 'warning');
+                        localStream = await navigator.mediaDevices.getUserMedia({
+                            video: false,
+                            audio: { echoCancellation: true, noiseSuppression: true }
+                        });
+                        selectedMode = 'audio';
+                        isCamEnabled = false;
+                        isMicEnabled = true;
+                        return true;
+                    } catch (audioErr) {
+                        showToast('يرجى السماح للمتصفح بالوصول إلى الميكروفون لإجراء المكالمة.', 'error');
+                        return false;
+                    }
+                } else {
+                    showToast('تعذر الوصول إلى الميكروفون. تأكد من توصيله ومنح الصلاحية.', 'error');
+                    return false;
+                }
+            }
+        }
+
+        // 1. بدء إنشاء غرفة جديدة (المضيف Host)
+        async function startCreateRoom() {
+            const name = validateAndGetUserName();
+            if (!name) return;
+            myName = name;
+
+            const btn = document.getElementById('createRoomBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>جاري تجهيز الغرفة...</span>`;
+            lucide.createIcons();
+
+            const mediaReady = await setupLocalMedia();
+            if (!mediaReady) {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5"></i><span>إنشاء غرفة جديدة وبدء المكالمة</span>`;
+                lucide.createIcons();
+                return;
+            }
+
+            isHost = true;
+            currentRoomId = generateRoomId();
+
+            // تحديث رابط المتصفح ليتضمن رمز الغرفة لسهولة النسخ والمشاركة
+            const newUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomId}`;
+            window.history.pushState({ path: newUrl }, '', newUrl);
+
+            initializePeer(currentRoomId);
+        }
+
+        // 2. الانضمام لغرفة عبر حقل الإدخال
+        async function startJoinRoom() {
+            const name = validateAndGetUserName();
+            if (!name) return;
+            myName = name;
+
+            let rawInput = document.getElementById('joinRoomCodeInput').value.trim();
+            if (!rawInput) {
+                showToast('يرجى لصق رمز الغرفة أو رابط الدعوة للانضمام.', 'warning');
+                return;
+            }
+
+            // استخراج رمز الغرفة إذا قام المستخدم بلصق الرابط الكامل
+            if (rawInput.includes('room=')) {
+                try {
+                    const urlObj = new URL(rawInput);
+                    rawInput = urlObj.searchParams.get('room') || rawInput;
+                } catch (e) {
+                    rawInput = rawInput.split('room=')[1].split('&')[0];
+                }
+            } else if (rawInput.includes('#')) {
+                rawInput = rawInput.split('#')[1];
+            }
+
+            currentRoomId = rawInput;
+            await proceedToJoinRoom(currentRoomId);
+        }
+
+        // 3. الانضمام لغرفة عبر رابط الدعوة المباشر
+        async function joinInvitedRoom() {
+            const name = validateAndGetUserName();
+            if (!name) return;
+            myName = name;
+
+            if (!invitedRoomId) return;
+            currentRoomId = invitedRoomId;
+            await proceedToJoinRoom(currentRoomId);
+        }
+
+        // تنفيذ عملية الانضمام للغرفة (الضيف Guest)
+        async function proceedToJoinRoom(targetRoomId) {
+            const mediaReady = await setupLocalMedia();
+            if (!mediaReady) return;
+
+            isHost = false;
+            // الضيف ينشئ Peer بمعرف عشوائي ثم يتصل بمعرف غرفة المضيف
+            initializePeer(null, targetRoomId);
+        }
+
+        // تهيئة اتصال PeerJS
+        function initializePeer(customId = null, targetRoomToCall = null) {
+            updateConnectionStatus('جاري الاتصال بالشبكة...', 'amber');
+
+            peer = customId ? new Peer(customId, peerConfig) : new Peer(peerConfig);
+
+            peer.on('open', (id) => {
+                enterRoomUI();
+
+                if (isHost) {
+                    updateConnectionStatus('في انتظار انضمام صديقك', 'amber');
+                    showToast('تم إنشاء الغرفة بنجاح! انسخ الرابط وأرسله لصديقك.', 'success');
+                } else if (targetRoomToCall) {
+                    updateConnectionStatus('جاري الاتصال بالغرفة...', 'amber');
+                    connectToHost(targetRoomToCall);
+                }
+            });
+
+            // استقبال مكالمة واردة (يحدث غالباً عند المضيف عندما ينضم الضيف)
+            peer.on('call', (incomingCall) => {
+                currentCall = incomingCall;
+                incomingCall.answer(localStream);
+                setupCallEventHandlers(incomingCall);
+            });
+
+            // استقبال قناة البيانات (للدردشة وتبادل الأسماء وحالة الميكروفون/الكاميرا)
+            peer.on('connection', (conn) => {
+                dataConnection = conn;
+                setupDataChannelHandlers(conn);
+            });
+
+            peer.on('error', (err) => {
+                console.error('PeerJS Error:', err);
+                if (err.type === 'peer-unavailable') {
+                    showToast('لم يتم العثور على الغرفة! تأكد من أن صديقك لم يغلق الغرفة.', 'error');
+                    updateConnectionStatus('الغرفة غير متاحة', 'red');
+                } else if (err.type === 'unavailable-id') {
+                    // في حال تصادم المعرف النادر نولد معرفاً جديداً
+                    currentRoomId = generateRoomId();
+                    peer.destroy();
+                    initializePeer(currentRoomId);
+                } else {
+                    showToast('حدث خطأ في الاتصال بالشبكة، يرجى المحاولة مرة أخرى.', 'error');
+                }
+            });
+        }
+
+        // قيام الضيف بالاتصال بالمضيف (صوت/فيديو + قناة بيانات)
+        function connectToHost(hostId) {
+            // 1. فتح قناة البيانات أولاً لتبادل المعلومات والدردشة
+            const conn = peer.connect(hostId, { reliable: true });
+            dataConnection = conn;
+            setupDataChannelHandlers(conn);
+
+            // 2. بدء مكالمة الصوت/الفيديو
+            const call = peer.call(hostId, localStream);
+            currentCall = call;
+            setupCallEventHandlers(call);
+        }
+
+        // إدارة أحداث المكالمة الصوتية/المرئية
+        function setupCallEventHandlers(call) {
+            call.on('stream', (remoteStream) => {
+                const remoteVideo = document.getElementById('remoteVideo');
+                remoteVideo.srcObject = remoteStream;
+
+                // إخفاء شاشة الانتظار وإظهار واجهة الطرف الآخر
+                document.getElementById('waitingOverlay').classList.add('hidden');
+                document.getElementById('remoteBadge').classList.remove('hidden');
+
+                // التحقق مما إذا كان الطرف الآخر يرسل فيديو أم صوتاً فقط
+                const hasVideoTrack = remoteStream.getVideoTracks().length > 0 && remoteStream.getVideoTracks()[0].enabled;
+                updateRemoteMediaVisuals(hasVideoTrack);
+
+                updateConnectionStatus('متصل الآن', 'emerald');
+                startCallTimer();
+            });
+
+            call.on('close', () => {
+                handleRemoteDisconnect();
+            });
+
+            call.on('error', (err) => {
+                console.error('Call error:', err);
+                showToast('انقطع الاتصال بالمكالمة.', 'error');
+            });
+        }
+
+        // إدارة قناة البيانات الفورية (DataChannel)
+        function setupDataChannelHandlers(conn) {
+            conn.on('open', () => {
+                // إرسال معلوماتنا (الاسم + حالة الكاميرا والميكروفون) للطرف الآخر فور الاتصال
+                conn.send({
+                    type: 'metadata',
+                    name: myName,
+                    camEnabled: isCamEnabled,
+                    micEnabled: isMicEnabled
+                });
+            });
+
+            conn.on('data', (data) => {
+                if (!data || !data.type) return;
+
+                switch (data.type) {
+                    case 'metadata':
+                        remoteName = data.name || 'صديقك';
+                        document.getElementById('remoteNameLabel').textContent = remoteName;
+                        document.getElementById('remoteNameCenter').textContent = remoteName;
+                        document.getElementById('remoteInitial').textContent = remoteName.charAt(0).toUpperCase();
+                        updateRemoteMediaVisuals(data.camEnabled);
+                        updateRemoteMicVisuals(data.micEnabled);
+                        showToast(`انضم ${remoteName} إلى الغرفة!`, 'success');
+                        break;
+
+                    case 'media-state':
+                        if (typeof data.camEnabled === 'boolean') {
+                            updateRemoteMediaVisuals(data.camEnabled);
+                        }
+                        if (typeof data.micEnabled === 'boolean') {
+                            updateRemoteMicVisuals(data.micEnabled);
+                        }
+                        break;
+
+                    case 'chat':
+                        appendChatMessage(data.sender, data.text, false);
+                        break;
+                }
+            });
+
+            conn.on('close', () => {
+                handleRemoteDisconnect();
+            });
+        }
+
+        // الانتقال من شاشة البداية إلى شاشة الغرفة
+        function enterRoomUI() {
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('roomScreen').classList.remove('hidden');
+            document.getElementById('roomScreen').classList.add('flex');
+            document.getElementById('headerRoomInfo').classList.remove('hidden');
+            document.getElementById('headerRoomInfo').classList.add('flex');
+
+            document.getElementById('activeRoomCode').textContent = currentRoomId;
+            document.getElementById('localNameLabel').textContent = myName;
+            document.getElementById('localNameCenter').textContent = myName;
+            document.getElementById('localInitial').textContent = myName.charAt(0).toUpperCase();
+
+            // عرض الفيديو المحلي إذا كان مفعلاً
+            const localVideo = document.getElementById('localVideo');
+            localVideo.srcObject = localStream;
+
+            updateLocalMediaVisuals();
+        }
+
+        // تحديث الواجهة المحلية (فيديو أو صورة رمزية)
+        function updateLocalMediaVisuals() {
+            const localVideo = document.getElementById('localVideo');
+            const localAvatar = document.getElementById('localAvatarOverlay');
+            const camBtn = document.getElementById('toggleCamBtn');
+            const camIcon = document.getElementById('camIcon');
+            const micBtn = document.getElementById('toggleMicBtn');
+            const micIcon = document.getElementById('micIcon');
+            const localWave = document.getElementById('localWave');
+
+            if (isCamEnabled || isScreenSharing) {
+                localVideo.classList.remove('hidden');
+                localAvatar.classList.add('hidden');
+                camBtn.classList.remove('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
+                camIcon.setAttribute('data-lucide', 'video');
+            } else {
+                localVideo.classList.add('hidden');
+                localAvatar.classList.remove('hidden');
+                localAvatar.classList.add('flex');
+                camBtn.classList.add('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
+                camIcon.setAttribute('data-lucide', 'video-off');
+            }
+
+            if (isMicEnabled) {
+                micBtn.classList.remove('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
+                micIcon.setAttribute('data-lucide', 'mic');
+                localWave.classList.remove('paused-wave');
+            } else {
+                micBtn.classList.add('bg-rose-500/20', 'border-rose-500/50', 'text-rose-400');
+                micIcon.setAttribute('data-lucide', 'mic-off');
+                localWave.classList.add('paused-wave');
+            }
+
+            lucide.createIcons();
+        }
+
+        // تحديث واجهة الطرف الآخر (فيديو أو صورة رمزية)
+        function updateRemoteMediaVisuals(hasVideo) {
+            const remoteVideo = document.getElementById('remoteVideo');
+            const remoteAvatar = document.getElementById('remoteAvatarOverlay');
+
+            if (hasVideo) {
+                remoteVideo.classList.remove('hidden');
+                remoteAvatar.classList.add('hidden');
+            } else {
+                remoteVideo.classList.add('hidden');
+                remoteAvatar.classList.remove('hidden');
+                remoteAvatar.classList.add('flex');
+            }
+        }
+
+        // تحديث حالة ميكروفون الطرف الآخر
+        function updateRemoteMicVisuals(isMicOn) {
+            const wave = document.getElementById('remoteWave');
+            const mutedText = document.getElementById('remoteMutedIndicator');
+            const badgeIcon = document.getElementById('remoteBadgeMicIcon');
+
+            if (isMicOn) {
+                wave.classList.remove('paused-wave');
+                mutedText.classList.add('hidden');
+                badgeIcon.setAttribute('data-lucide', 'mic');
+                badgeIcon.classList.replace('text-rose-400', 'text-emerald-400');
+            } else {
+                wave.classList.add('paused-wave');
+                mutedText.classList.remove('hidden');
+                badgeIcon.setAttribute('data-lucide', 'mic-off');
+                badgeIcon.classList.replace('text-emerald-400', 'text-rose-400');
+            }
+            lucide.createIcons();
+        }
+
+        // كتم / تشغيل الميكروفون
+        function toggleMic() {
+            if (!localStream) return;
+            const audioTracks = localStream.getAudioTracks();
+            if (audioTracks.length === 0) {
+                showToast('لا يوجد ميكروفون متصل.', 'warning');
+                return;
+            }
+
+            isMicEnabled = !isMicEnabled;
+            audioTracks.forEach(track => track.enabled = isMicEnabled);
+            updateLocalMediaVisuals();
+
+            // إبلاغ الطرف الآخر بتغيير حالة الميكروفون
+            if (dataConnection && dataConnection.open) {
+                dataConnection.send({ type: 'media-state', micEnabled: isMicEnabled });
+            }
+        }
+
+        // تشغيل / إيقاف الكاميرا (والتبديل السلس بين الصوت والفيديو)
+        async function toggleCamera() {
+            if (!localStream) return;
+
+            // إذا لم يكن هناك مسار فيديو أساساً (دخل كمكالمة صوتية فقط) وأراد فتح الكاميرا الآن
+            if (localStream.getVideoTracks().length === 0) {
+                try {
+                    const videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    const videoTrack = videoStream.getVideoTracks()[0];
+                    localStream.addTrack(videoTrack);
+                    
+                    // تحديث البث المرسل للطرف الآخر إن كان متصلاً
+                    if (currentCall && currentCall.peerConnection) {
+                        const sender = currentCall.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                        if (sender) {
+                            sender.replaceTrack(videoTrack);
+                        } else {
+                            // إعادة الاتصال بالبث المحدث إذا لم يكن هناك مرسل فيديو سابق
+                            if (dataConnection && dataConnection.peer) {
+                                const newCall = peer.call(dataConnection.peer, localStream);
+                                currentCall = newCall;
+                                setupCallEventHandlers(newCall);
+                            }
+                        }
+                    }
+
+                    document.getElementById('localVideo').srcObject = localStream;
+                    isCamEnabled = true;
+                    updateLocalMediaVisuals();
+                    if (dataConnection && dataConnection.open) {
+                        dataConnection.send({ type: 'media-state', camEnabled: true });
+                    }
+                    showToast('تم تشغيل الكاميرا بنجاح', 'success');
+                } catch (err) {
+                    showToast('تعذر الوصول إلى الكاميرا.', 'error');
+                }
+                return;
+            }
+
+            // التبديل العادي للكاميرا الموجودة
+            isCamEnabled = !isCamEnabled;
+            localStream.getVideoTracks().forEach(track => track.enabled = isCamEnabled);
+            updateLocalMediaVisuals();
+
+            if (dataConnection && dataConnection.open) {
+                dataConnection.send({ type: 'media-state', camEnabled: isCamEnabled });
+            }
+        }
+
+        // مشاركة الشاشة (Screen Sharing)
+        async function toggleScreenShare() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                showToast('متصفحك لا يدعم ميزة مشاركة الشاشة.', 'warning');
+                return;
+            }
+
+            if (!isScreenSharing) {
+                try {
+                    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                    const screenTrack = screenStream.getVideoTracks()[0];
+
+                    // استبدال مسار الكاميرا بمسار الشاشة في الاتصال النشط
+                    if (currentCall && currentCall.peerConnection) {
+                        const sender = currentCall.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                        if (sender) {
+                            sender.replaceTrack(screenTrack);
+                        }
+                    }
+
+                    const localVideo = document.getElementById('localVideo');
+                    localVideo.srcObject = screenStream;
+                    localVideo.classList.remove('mirror-video'); // عدم عكس الشاشة المشاركة
+
+                    isScreenSharing = true;
+                    updateLocalMediaVisuals();
+                    
+                    if (dataConnection && dataConnection.open) {
+                        dataConnection.send({ type: 'media-state', camEnabled: true });
+                    }
+
+                    // عند إيقاف المشاركة من شريط المتصفح العلوي
+                    screenTrack.onended = () => {
+                        stopScreenShare();
+                    };
+
+                    showToast('أنت تشارك شاشتك الآن', 'info');
+                } catch (err) {
+                    console.warn('تم إلغاء مشاركة الشاشة:', err);
+                }
+            } else {
+                stopScreenShare();
+            }
+        }
+
+        function stopScreenShare() {
+            if (screenStream) {
+                screenStream.getTracks().forEach(track => track.stop());
+                screenStream = null;
+            }
+            isScreenSharing = false;
+
+            const localVideo = document.getElementById('localVideo');
+            localVideo.srcObject = localStream;
+            localVideo.classList.add('mirror-video');
+
+            // إعادة مسار الكاميرا للاتصال
+            if (currentCall && currentCall.peerConnection && localStream) {
+                const videoTrack = localStream.getVideoTracks()[0];
+                const sender = currentCall.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                if (sender && videoTrack) {
+                    sender.replaceTrack(videoTrack);
+                }
+            }
+
+            updateLocalMediaVisuals();
+            if (dataConnection && dataConnection.open) {
+                dataConnection.send({ type: 'media-state', camEnabled: isCamEnabled });
+            }
+        }
+
+        // معالجة مغادرة الطرف الآخر
+        function handleRemoteDisconnect() {
+            showToast(`غادر ${remoteName} الغرفة.`, 'warning');
+            document.getElementById('remoteVideo').classList.add('hidden');
+            document.getElementById('remoteAvatarOverlay').classList.add('hidden');
+            document.getElementById('remoteBadge').classList.add('hidden');
+            document.getElementById('waitingOverlay').classList.remove('hidden');
+            
+            stopCallTimer();
+            updateConnectionStatus('في انتظار انضمام صديقك', 'amber');
+        }
+
+        // مغادرة الغرفة وإنهاء المكالمة بالكامل
+        function leaveRoom() {
+            stopCallTimer();
+            if (screenStream) screenStream.getTracks().forEach(t => t.stop());
+            if (localStream) localStream.getTracks().forEach(t => t.stop());
+            if (currentCall) currentCall.close();
+            if (dataConnection) dataConnection.close();
+            if (peer) peer.destroy();
+
+            // إعادة ضبط الرابط والعودة للشاشة الرئيسية
+            window.history.replaceState({}, document.title, window.location.pathname);
+            window.location.reload();
+        }
+
+        // نسخ رابط الغرفة المباشر إلى الحافظة (باستخدام execCommand لضمان التوافق داخل iFrame)
+        function copyRoomLink() {
+            const shareUrl = `${window.location.origin}${window.location.pathname}?room=${currentRoomId}`;
+            copyTextToClipboard(shareUrl, 'تم نسخ رابط الغرفة المباشر! أرسله لصديقك الآن.');
+        }
+
+        function copyRoomCodeOnly() {
+            copyTextToClipboard(currentRoomId, 'تم نسخ رمز الغرفة.');
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي، يرجى نسخ الرابط من شريط العنوان.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // تحديث مؤشر حالة الاتصال في الهيدر
+        function updateConnectionStatus(text, color) {
+            const dot = document.getElementById('connectionDot');
+            const label = document.getElementById('connectionStatusText');
+            label.textContent = text;
+
+            dot.className = 'w-2.5 h-2.5 rounded-full ';
+            if (color === 'emerald') {
+                dot.classList.add('bg-emerald-400');
+            } else if (color === 'red') {
+                dot.classList.add('bg-rose-500');
+            } else {
+                dot.classList.add('bg-amber-400', 'animate-pulse');
+            }
+        }
+
+        // عداد مدة المكالمة
+        function startCallTimer() {
+            stopCallTimer();
+            callSeconds = 0;
+            const badge = document.getElementById('callTimerBadge');
+            const timerEl = document.getElementById('callTimer');
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+
+            callTimerInterval = setInterval(() => {
+                callSeconds++;
+                const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+                const secs = String(callSeconds % 60).padStart(2, '0');
+                timerEl.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopCallTimer() {
+            if (callTimerInterval) {
+                clearInterval(callTimerInterval);
+                callTimerInterval = null;
+            }
+            document.getElementById('callTimerBadge').classList.add('hidden');
+            document.getElementById('callTimer').textContent = '00:00';
+        }
+
+        // وظائف الدردشة النصية الجانبية
+        function toggleChatPanel() {
+            const panel = document.getElementById('chatPanel');
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('flex');
+
+            if (!panel.classList.contains('hidden')) {
+                unreadMessagesCount = 0;
+                const badge = document.getElementById('unreadBadge');
+                badge.classList.add('hidden');
+                badge.textContent = '0';
+            }
+        }
+
+        function sendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            if (!dataConnection || !dataConnection.open) {
+                showToast('لا يمكن إرسال الرسالة قبل انضمام صديقك للغرفة.', 'warning');
+                return;
+            }
+
+            dataConnection.send({
+                type: 'chat',
+                sender: myName,
+                text: text
+            });
+
+            appendChatMessage(myName, text, true);
+            input.value = '';
+        }
+
+        function appendChatMessage(sender, text, isMe) {
+            const container = document.getElementById('chatMessages');
+            
+            // إزالة رسالة الترحيب الافتراضية عند أول رسالة
+            if (container.children.length === 1 && container.children[0].classList.contains('text-center')) {
+                container.innerHTML = '';
+            }
+
+            const msgWrapper = document.createElement('div');
+            msgWrapper.className = `flex flex-col max-w-[85%] ${isMe ? 'self-start items-start' : 'self-end items-end'}`;
+
+            const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+            msgWrapper.innerHTML = `
+                <span class="text-[11px] text-slate-400 mb-1 px-1">${isMe ? 'أنت' : sender} • ${timeNow}</span>
+                <div class="px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed break-words ${
+                    isMe 
+                    ? 'bg-sky-500 text-slate-950 font-semibold rounded-tr-sm' 
+                    : 'bg-slate-800 text-white border border-white/10 rounded-tl-sm'
+                }">
+                    ${escapeHTML(text)}
+                </div>
+            `;
+
+            container.appendChild(msgWrapper);
+            container.scrollTop = container.scrollHeight;
+
+            // تحديث عداد الرسائل غير المقروءة إذا كانت لوحة الدردشة مخفية على الجوال
+            const panel = document.getElementById('chatPanel');
+            if (!isMe && panel.classList.contains('hidden')) {
+                unreadMessagesCount++;
+                const badge = document.getElementById('unreadBadge');
+                badge.textContent = unreadMessagesCount;
+                badge.classList.remove('hidden');
+                showToast(`رسالة جديدة من ${sender}: ${text}`, 'info');
+            }
+        }
+
+        // حماية النصوص في الدردشة من أكواد XSS
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
+```
